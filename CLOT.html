@@ -155,12 +155,13 @@ function put(c,o){o.upd=Date.now();o.by=who()||RLAB[ROLE];D[c][o.id]=o;if(MODE==
 function del(c,id){delete D[c][id];if(MODE==='fb')REF.child(c+'/'+id).remove();else saveLocal();sched()}
 function putCfg(){if(MODE==='fb')REF.child('cfg').set({j:JSON.stringify(CFG),ts:Date.now(),by:who()});else saveLocal();hdr();sched()}
 function boot(){$('role').value=ROLE;let db=null;try{db=parent.buClotFb&&parent.buClotFb()}catch(e){}
- if(!(db&&db.ref)){loadLocal();setSync('err','Modo local (sin sesión) · solo este dispositivo');LOADED=1;hdr();checkNew();render();return}
+ if(!(db&&db.ref)){loadLocal();setSync('err','Modo local (sin sesión) · solo este dispositivo');LOADED=1;hdr();checkNew();autoDemo();render();return}
  REF=db.ref('cu1/clot');let pend=COLS.length+1,failed=false;
- const done=()=>{if(--pend===0&&!failed){MODE='fb';LOADED=1;setSync('ok','Sincronizado');hdr();render()}};
- const fail=()=>{if(failed)return;failed=true;MODE='local';loadLocal();LOADED=1;setSync('err','Sin permiso en la nube · guardado solo en este dispositivo');hdr();render()};
+ const done=()=>{if(--pend===0&&!failed){MODE='fb';LOADED=1;setSync('ok','Sincronizado');hdr();autoDemo();render()}};
+ const fail=()=>{if(failed)return;failed=true;MODE='local';loadLocal();LOADED=1;setSync('err','Sin permiso en la nube · guardado solo en este dispositivo');hdr();autoDemo();render()};
  COLS.forEach(c=>{let first=true;REF.child(c).on('value',sn=>{if(failed)return;const v=sn.val()||{},o={};Object.keys(v).forEach(k=>{try{o[k]=JSON.parse(v[k].j)}catch(e){}});D[c]=o;if(c==='msg')checkNew();if(first){first=false;done()}else sched()},fail)});
  let f1=true;REF.child('cfg').on('value',sn=>{if(failed)return;const v=sn.val();if(v&&v.j){try{CFG=mergeCfg(JSON.parse(v.j))}catch(e){}}if(f1){f1=false;done()}else{hdr();sched()}},fail)}
+function autoDemo(){if(!Object.keys(D.pac).length&&!CFG.demo)seedDemo()}
 function saveImg(o){if(MODE==='fb')return REF.child('img/'+o.pac+'/'+o.id).set({j:JSON.stringify(o)});try{const a=JSON.parse(localStorage.getItem(LSI)||'{}');(a[o.pac]=a[o.pac]||{})[o.id]=o;localStorage.setItem(LSI,JSON.stringify(a))}catch(e){alert('No hay espacio en este dispositivo para más fotos')}return Promise.resolve()}
 function loadImgs(pac,cb){if(MODE==='fb'){REF.child('img/'+pac).once('value').then(sn=>{const v=sn.val()||{},o=[];Object.keys(v).forEach(k=>{try{o.push(JSON.parse(v[k].j))}catch(e){}});cb(o)}).catch(()=>cb([]));return}try{const a=JSON.parse(localStorage.getItem(LSI)||'{}');cb(Object.values(a[pac]||{}))}catch(e){cb([])}}
 function delImg(pac,id){if(MODE==='fb')return REF.child('img/'+pac+'/'+id).remove();try{const a=JSON.parse(localStorage.getItem(LSI)||'{}');if(a[pac])delete a[pac][id];localStorage.setItem(LSI,JSON.stringify(a))}catch(e){}return Promise.resolve()}
@@ -549,6 +550,7 @@ RENDER.cfg=function(){const c=CFG.clinica;return `<div class="card"><h3>Este dis
  <div class="tw"><table><tr><th>Categoría</th><th>Nombre</th><th class="n">Precio €</th><th class="n">Min</th><th>Pieza</th><th>Rápido</th><th></th></tr>${CFG.trat.map((t,i)=>`<tr><td><input value="${E(t.cat)}" style="width:110px" onchange="CFG.trat[${i}].cat=this.value"></td><td><input value="${E(t.n)}" style="min-width:180px" onchange="CFG.trat[${i}].n=this.value"></td><td class="n"><input type="number" step="0.01" value="${t.pr}" style="width:80px" onchange="CFG.trat[${i}].pr=+this.value||0"></td><td class="n"><input type="number" value="${t.dur||30}" style="width:56px" onchange="CFG.trat[${i}].dur=+this.value||30"></td><td><input type="checkbox"${t.pz?' checked':''} onchange="CFG.trat[${i}].pz=this.checked"></td><td><input type="checkbox"${t.q?' checked':''} onchange="CFG.trat[${i}].q=this.checked"></td><td><button class="s g" onclick="if(confirm('¿Quitar este tratamiento del catálogo?')){CFG.trat.splice(${i},1);putCfg()}">✕</button></td></tr>`).join('')}</table></div><div class="row end"><button class="p" onclick="putCfg();toast('Tratamientos guardados')">Guardar tratamientos</button></div></div>
  ${tplCard('rx','Indicaciones / medicación')}${tplCard('cons','Consentimientos')}
  <div class="card"><h3>Mensajes de WhatsApp</h3><div class="mu" style="margin-bottom:6px">Se puede usar {nombre}, {clinica}, {fecha}, {hora}, {detalle}, {total}.</div>${[['rec','Recordatorio de cita'],['recall','Recall'],['lab','Laboratorio recibido'],['pre','Envío de presupuesto'],['esp','Hueco libre (lista de espera)']].map(w=>`<div class="fld"><label>${w[1]}</label><textarea id="cw_${w[0]}">${E(CFG.wa[w[0]]||'')}</textarea></div>`).join('')}<div class="fld"><label>Avisos rápidos (uno por línea)</label><textarea id="cw_av">${E(CFG.av.join('\n'))}</textarea></div><div class="row end"><button class="p" onclick="waSave()">Guardar mensajes</button></div></div>
+ <div class="card"><h3>Datos de muestra</h3><div class="row"><button onclick="seedDemo()">Cargar 10 pacientes de muestra</button><button class="d" onclick="clearDemo()">Quitar datos de muestra</button></div><div class="mu" style="margin-top:6px">Pacientes ficticios con síntomas, diagnóstico, odontograma, tratamientos, presupuestos, pagos y citas, para probar. Al quitarlos no se toca nada real.</div></div>
  <div class="card"><h3>Copia de seguridad</h3><div class="row"><button onclick="exportJSON()">Descargar copia (JSON)</button><label class="mu">Importar copia: <input type="file" accept=".json,application/json" onchange="importJSON(this.files[0])"></label></div><div class="mu" style="margin-top:6px">La copia no incluye las fotos. Importar añade o actualiza registros; no borra nada.</div></div>`};
 function tplCard(k,t){return `<div class="card"><div class="row"><h3 style="margin:0">${t}</h3><span class="sp"></span><button onclick="CFG.${k}.push({n:'Nuevo',t:''});putCfg()">+ Plantilla</button></div>${CFG[k].map((x,i)=>`<div style="border-top:1px solid var(--ln);padding-top:8px;margin-top:8px"><div class="row"><input value="${E(x.n)}" style="flex:1" onchange="CFG.${k}[${i}].n=this.value"><button class="s g" onclick="if(confirm('¿Quitar esta plantilla?')){CFG.${k}.splice(${i},1);putCfg()}">✕</button></div><textarea style="margin-top:4px" onchange="CFG.${k}[${i}].t=this.value">${E(x.t)}</textarea></div>`).join('')}<div class="row end"><button class="p" onclick="putCfg();toast('Plantillas guardadas')">Guardar</button></div></div>`}
 function cfgSave(){['nombre','dir','tel','email','nif'].forEach(k=>CFG.clinica[k]=$('cc_'+k).value.trim());CFG.sill=$('cc_sill').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!CFG.sill.length)CFG.sill=['Gabinete 1'];
@@ -582,6 +584,57 @@ function kioskSave(){const g=k=>$('k_'+k).value.trim();if(!g('nombre'))return al
 function kioskExit(){$('kiosk').style.display='none';$('kiosk').innerHTML='';if(KP&&D.pac[KP]){openPac(KP,'docs')}else render()}
 function anamSum(a){const r=a.r||{},yes=ANQ.filter(q=>r[q[0]]);return `<div>${yes.length?yes.map(q=>`<span class="pill ${ANRISK.includes(q[0])?'er':''}" style="margin:2px">${E(q[1])}</span>`).join(''):'<span class="mu">Sin antecedentes marcados.</span>'}</div>${a.am?'<div><b>Alergia a medicamentos:</b> '+E(a.am)+'</div>':''}${a.med?'<div><b>Medicación:</b> '+E(a.med)+'</div>':''}${a.otr?'<div><b>Otras:</b> '+E(a.otr)+'</div>':''}${a.mot?'<div><b>Motivo:</b> '+E(a.mot)+'</div>':''}`}
 function printAnam(pid){const p=D.pac[pid],a=p.anam;doPrint('Anamnesis',pacLine(p)+`<h2>Anamnesis · ${fdl(a.f)}</h2><table>${ANQ.map(q=>`<tr><td>${E(q[1])}</td><td>${a.r[q[0]]?'<b>Sí</b>':'No'}</td></tr>`).join('')}</table><p><b>Alergia a medicamentos:</b> ${E(a.am||'—')}</p><p><b>Medicación:</b> ${E(a.med||'—')}</p><p><b>Otras enfermedades:</b> ${E(a.otr||'—')}</p><p><b>Motivo:</b> ${E(a.mot||'—')}</p><p>Firma del paciente:</p><img class="f" src="${a.firma}">`)}
+
+/* ═══ DATOS DE MUESTRA · 10 pacientes ficticios (marcados demo:1, ids fijos demo_*). Se cargan solos si no hay pacientes; se quitan en Ajustes ═══ */
+function seedDemo(){const T=today(),d=n=>addD(T,n),od=(id,x)=>id,L=(tr,pz,h,hf)=>mkLine(tr,pz,h?{h:1,hf:hf||T}:{h:0});
+ const F=(t,p,hoy)=>({t,p:p?1:0,hoy:hoy?1:0,v:''}),W=(t,p,x)=>Object.assign({t,p:p?1:0,hoy:0,v:''},x||{});
+ const P=[
+ {k:1,nombre:'Laura',ape:'Martínez Soler',nac:'1991-04-12',tel:'612 384 201',sint:'Dolor fuerte al masticar en la muela de abajo a la izquierda desde hace una semana; despierta por la noche.',
+  odo:{36:{f:{O:F('obt',1),D:F('obt',1)},w:W('endo',1)},16:{f:{O:F('obt',0)}}},diag:'Caries profunda en 36 con afectación pulpar (pulpitis irreversible). RX periapical: radiolucidez que alcanza la cámara.',
+  hechos:[['rxp','36']],prop:[['endo3','36'],['corz','36']],estP:'aceptado',pagos:[[15,'tj',0]],cita:[0,'12:30','Endodoncia 36','conf'],prox:'1s'},
+ {k:2,nombre:'Jordi',ape:'Puig Ferrer',nac:'1974-09-03',tel:'634 902 117',sint:'Le sangran las encías al cepillarse y nota los dientes de abajo algo móviles; mal aliento.',
+  odo:{},diag:'Periodontitis crónica moderada generalizada, bolsas de 5-6 mm en sectores posteriores. Abundante sarro.',
+  hechos:[['rar',''],['rar','']],prop:[['rar',''],['rar',''],['mper','']],estP:'aceptado',planHechos:2,pagos:[[180,'ef',-14]],cita:[7,'17:30','Raspado cuadrantes 3 y 4','pend']},
+ {k:3,nombre:'Marta',ape:'Gómez Ruiz',nac:'1997-01-25',tel:'655 210 448',sint:'Sensibilidad al frío y al dulce en los premolares de arriba a la derecha.',
+  odo:{14:{f:{D:F('obt',0,1)}},15:{f:{M:F('obt',0,1)}}},diag:'Caries interproximales en 14 distal y 15 mesial. Se obturan con composite.',
+  hechos:[['obt','14'],['obt','15']],prop:[],pagos:[[120,'bz',-21]],past:-21,prox:'6m'},
+ {k:4,nombre:'Pedro',ape:'Sánchez Vidal',nac:'1964-06-30',tel:'678 551 093',sint:'Le falta la muela de abajo a la derecha desde hace dos años y mastica solo por un lado.',
+  odo:{46:{w:W('aus',0)},47:{f:{O:F('obt',0)}}},antec:'Toma anticoagulantes (Sintrom) · Hipertensión',diag:'Ausencia de 46 con buen hueso en la OPG. Candidato a implante; consultar con su médico la pauta del anticoagulante antes de la cirugía.',
+  hechos:[['opg','']],prop:[['imp','46'],['corz','46']],estP:'entregado',pagos:[],cita:[0,'11:30','Valorar presupuesto implante','lleg']},
+ {k:5,nombre:'Núria',ape:'Roca Pons',nac:'1981-11-08',tel:'622 773 560',sint:'Viene a su revisión anual; sin molestias.',
+  odo:{26:{w:W('cor',0)},37:{w:W('endo',0)}},diag:'Buena higiene. Sarro leve en incisivos inferiores. Corona en 26 y endodoncia en 37 en buen estado.',
+  hechos:[['rev',''],['limp','']],prop:[],pagos:[[60,'tj',-30]],past:-30,recall:addM(d(-30),6)},
+ {k:6,nombre:'Carlos',ape:'Fernández López',nac:'2002-03-17',tel:'611 458 902',sint:'Dolor e hinchazón detrás de la última muela de abajo a la izquierda; le cuesta abrir la boca.',
+  odo:{38:{w:W('aus',0,{x:'ext'})},48:{w:W('ext',1)}},diag:'Pericoronaritis en 38 semiincluido. Se extrae 38. El 48 presenta la misma posición: se recomienda extraerlo.',
+  hechos:[['extc','38']],prop:[['extc','48']],estP:'borrador',pagos:[[120,'tj',-3]],past:-3,rx:0,cita:[4,'09:30','Revisión post-extracción','conf']},
+ {k:7,nombre:'Elena',ape:'Torres Martín',nac:'1986-07-02',tel:'690 334 715',alerg:'Penicilina',sint:'Se le partió una esquina del diente de delante al morder un hueso de aceituna.',
+  odo:{11:{f:{M:F('obt',0,1),O:F('obt',0,1)}}},diag:'Fractura del ángulo mesioincisal de 11 sin afectación pulpar. Reconstrucción con composite.',
+  hechos:[['rec','11']],prop:[['blan','']],estP:'entregado',pagos:[[90,'ef',-7]],past:-7},
+ {k:8,nombre:'Andrés',ape:'Navarro Gil',nac:'1979-12-21',tel:'644 019 386',sint:'Urgencia: flemón en la cara del lado izquierdo y dolor pulsátil en la muela de arriba.',
+  odo:{26:{f:{O:F('obt',1),M:F('obt',1)},w:W('endo',1)}},diag:'Absceso periapical agudo en 26. Se drena y se pauta medicación; endodoncia cuando baje la inflamación.',
+  hechos:[['urg','26']],prop:[['endo3','26'],['rec','26']],estP:'aceptado',pagos:[[40,'tj',-2]],past:-2,rx:4,cita:[3,'12:00','Endodoncia 26','pend']},
+ {k:9,nombre:'Lucía',ape:'Castro Moreno',nac:'2006-05-14',tel:'637 845 229',sint:'Quiere corregir los dientes de abajo montados; le molesta en las fotos.',
+  odo:{},diag:'Apiñamiento moderado inferior y leve superior. Clase I molar. Se toman registros para estudio de ortodoncia.',
+  hechos:[['orto','']],prop:[['ortm',''],['ortm',''],['ortm',''],['ortm',''],['ortm',''],['ortm','']],estP:'entregado',pagos:[[80,'bz',-10]],past:-10,espera:1},
+ {k:10,nombre:'Rosa',ape:'Jiménez Prieto',nac:'1955-02-09',tel:'659 127 804',sint:'La dentadura postiza de arriba se le mueve y le hace llagas en el paladar.',
+  odo:{17:{w:W('aus',0)},16:{w:W('aus',0)},15:{w:W('aus',0)},25:{w:W('aus',0)},26:{w:W('aus',0)},27:{w:W('aus',0)}},antec:'Diabetes',diag:'Prótesis removible superior desajustada con úlcera por roce. Se toman impresiones para prótesis nueva.',
+  hechos:[],prop:[['rem','']],estP:'aceptado',pagos:[[300,'tr',-12]],past:-12,lab:1,cita:[9,'16:00','Prueba de prótesis','pend']}];
+ if(!CFG.sill.length)CFG.sill=['Gabinete 1'];const prof=(CFG.prof[0]||{}).id||'';
+ P.forEach(x=>{const pid='demo_p'+x.k,vf=d(x.past||0);
+  const p={id:pid,demo:1,nombre:x.nombre,ape:x.ape,nac:x.nac,tel:x.tel,email:'',dni:'',dir:'Barcelona',aseg:'',alerg:x.alerg||'',antec:x.antec||'',notas:'Paciente de muestra',odo:x.odo,cons:[],alta:d(-60+x.k),ult:vf,recall:x.recall||''};
+  put('pac',p);
+  const v={id:'demo_v'+x.k,demo:1,pac:pid,f:vf,prof,cit:'',mot:x.sint,notas:'Síntomas: '+x.sint+'\nDiagnóstico: '+x.diag,hechos:x.hechos.map(h=>L(h[0],h[1],1,vf)),prop:x.prop.map(h=>L(h[0],h[1])),plan:[],rx:[],prox:x.prox||'',proxMot:'',estado:'procesada',ts:Date.now(),env:Date.now()};
+  if(x.rx!=null&&CFG.rx[x.rx])v.rx.push({n:CFG.rx[x.rx].n,t:CFG.rx[x.rx].t,f:vf});
+  const cv={id:'demo_c'+x.k+'a',demo:1,pac:pid,f:vf,h:m2t(t2m(CFG.hor.ini)+x.k*30),dur:30,sill:CFG.sill[x.k%CFG.sill.length],prof,mot:x.sint.split(/[;.]/)[0],estado:'aten',nota:''};put('cit',cv);v.cit=cv.id;
+  put('vis',v);
+  if(x.hechos.length&&!x.planHechos)put('pre',{id:'demo_r'+x.k+'h',demo:1,pac:pid,f:vf,tipo:'visita',vis:v.id,estado:'aceptado',lineas:v.hechos.map(l=>Object.assign({},l)),pagos:[],nota:'Tratamientos realizados el '+fdl(vf)});
+  if(x.prop.length){const ls=v.prop.map(l=>Object.assign({},l));if(x.planHechos)for(let i=0;i<x.planHechos;i++){ls[i].h=1;ls[i].hf=vf}put('pre',{id:'demo_r'+x.k+'p',demo:1,pac:pid,f:vf,tipo:'presupuesto',vis:v.id,estado:x.estP||'borrador',lineas:ls,pagos:[],nota:''})}
+  const pg=(x.pagos||[]).map(a=>({id:uid(),imp:a[0],met:a[1],f:d(a[2]),by:'Muestra'}));if(pg.length){const r=D.pre['demo_r'+x.k+'h']||D.pre['demo_r'+x.k+'p'];if(r){r.pagos=pg;put('pre',r)}}
+  if(x.cita){const c=x.cita;put('cit',{id:'demo_c'+x.k+'b',demo:1,pac:pid,f:d(c[0]),h:c[1],dur:45,sill:CFG.sill[(x.k+1)%CFG.sill.length],prof,mot:c[2],estado:c[3],nota:'',lleg:c[3]==='lleg'?Date.now()-12*60000:undefined})}
+  if(x.lab)put('lab',{id:'demo_l'+x.k,demo:1,pac:pid,trab:'Prótesis removible superior',pz:'',labn:'Laboratorio dental (muestra)',nota:'Color A3',env:d(-5),prev:d(4),estado:'env'});
+  if(x.espera)put('esp',{id:'demo_e'+x.k,demo:1,pac:pid,mot:'Colocar brackets',pref:'Tardes',ts:Date.now()-5*86400000})});
+ CFG.demo=1;putCfg();toast('Cargados 10 pacientes de muestra')}
+function clearDemo(){const n=Object.values(D.pac).filter(p=>p.demo).length;if(!n)return toast('No hay datos de muestra');if(!confirm('¿Quitar los '+n+' pacientes de muestra con sus citas, visitas, presupuestos y trabajos? Los datos reales no se tocan.'))return;COLS.forEach(c=>Object.values(D[c]).forEach(o=>{if(o.demo||String(o.id).startsWith('demo_'))del(c,o.id)}));toast('Datos de muestra quitados')}
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').style.display==='flex')closeM()});
 boot();

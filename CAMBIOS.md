@@ -5,6 +5,11 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-11-27 · CLOT: 10 pacientes de muestra
+
+- Se cargan solos la primera vez que CLOT abre sin pacientes (una sola vez). Pacientes ficticios con síntomas, diagnóstico, odontograma, tratamientos hechos y propuestos, presupuestos, pagos, citas (hoy y próximos días), un trabajo de laboratorio y uno en lista de espera.
+- Ajustes → «Datos de muestra»: cargar de nuevo o quitarlos (solo borra los marcados como muestra, ids `demo_*`).
+
 ## 2026-11-27 · CLOT: consultorio odontológico (Clínica Dental Clot)
 
 **Punto de restauración:** commit `f0fb59b`.
