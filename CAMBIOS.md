@@ -5,6 +5,15 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-11-27 · CLOT: consultorio odontológico (Clínica Dental Clot)
+
+**Punto de restauración:** commit `f0fb59b`.
+
+- Archivo nuevo `CLOT.html` (independiente, se puede pasar a su propio repo). Pestaña «CLOT» encima de CCIB (grupo Logística) y botón CLOT encima de CCIB en el panel izquierdo de FUTURE. Visible para todos los usuarios salvo el portal EMPRESA.
+- Datos en `cu1/clot` (cada registro como JSON en texto); fotos en `cu1/clot/img/<paciente>`. Sin permiso en la nube guarda solo en el dispositivo.
+- Incluye: agenda por gabinete/profesional, pacientes con historia, odontograma FDI táctil, visita en el móvil de la odontóloga que envía a recepción el cobro, el presupuesto borrador, la próxima cita y las indicaciones; presupuestos/planes/pagos/recibos, avisos entre odontóloga y recepción (con sonido), sala de espera y «que pase», recordatorios WhatsApp, recall, lista de espera, laboratorio, material, consentimientos con firma, anamnesis en tablet (modo paciente), fotos/RX, estadísticas y ajustes.
+- Quitar: botón/div `tab-clot`, bloque CLOT del final de INDEX.html, `'clot'` en TG_MAP y `_map`, botón CLOT y `I.tooth` en future/fx.js, y `CLOT.html`.
+
 ## 2026-10-31 · CCIB: coordinador cubre pausas y grupos rotativos
 
 **Punto de restauración:** commit `5e2809c`.

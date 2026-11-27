@@ -14,3 +14,9 @@
 - CCIB: exportar cuadrante a PDF/Excel y enviar a cada empleado su turno por WhatsApp.
 - CCIB: optimizar la rotación (hoy reparto voraz; en la prueba 56 personas frente a un mínimo teórico de 50).
 - CCIB: mejorar el reparto para acercarse al mínimo teórico (prueba 30/10–17/11: 98 personas frente a 76).
+- CLOT: anamnesis por QR en el móvil del paciente (necesita una ruta de escritura sin sesión, como la página QR aislada).
+- CLOT: recordatorios de cita automáticos (hoy WhatsApp con mensaje preparado, un toque por paciente).
+- CLOT: acceso por rol (odontóloga / recepción) desde el editor de usuarios; hoy el rol se elige por dispositivo.
+- CLOT: datos de salud visibles para todo usuario de BeUnifyT: al pasarlo al cliente, repo y base de datos propios.
+- CLOT: facturas con numeración legal (hoy recibos y presupuestos).
+- CLOT: periodontograma.

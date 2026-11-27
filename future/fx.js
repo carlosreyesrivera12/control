@@ -22,6 +22,7 @@ FX.S=S;FX.LIM=LIM;FX.VER=FX_VER;
 /* ── Iconos (trazo 1.75) ── */
 function sv(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
 var I={
+  tooth:sv('<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 3 6.5 1.5 0 1.7-3 2.2-5 .3-1.2 1-1.5 1.8-1.5s1.5.3 1.8 1.5c.5 2 .7 5 2.2 5 2 0 2.5-3.5 3-6.5.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>'),
   truck:sv('<path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>'),
   clip:sv('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>'),
   calclock:sv('<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/>'),
@@ -334,6 +335,7 @@ function renderNav(){
   });
   if(typeof window.buOpenMiba==='function')h='<div class="fx-ngrp"><button type="button" class="fx-ni" data-fx="miba" title="MIBA · Logística de empresa">'+I.truck+'<span>MIBA</span></button></div>'+h;
   if(typeof window.buOpenCcib==='function')h='<div class="fx-ngrp"><button type="button" class="fx-ni" data-fx="ccib" title="CCIB · Pedido de personal">'+I.bldg+'<span>CCIB</span></button></div>'+h;
+  if(typeof window.buOpenClot==='function'&&((window.buClotUser&&window.buClotUser())||{}).rol!=='empresa')h='<div class="fx-ngrp"><button type="button" class="fx-ni" data-fx="clot" title="CLOT · Clínica dental">'+I.tooth+'<span>CLOT</span></button></div>'+h;
   var rail=document.body.classList.contains('fx-rail');
   nav.innerHTML='<div class="fx-brand">'+LOGO+'<span class="fx-word"><b>Be</b>Unify<b>T</b></span></div>'
     +'<div class="fx-navscroll">'+h+'</div>'
@@ -585,6 +587,7 @@ A.go=function(el){fxGo(el.getAttribute('data-tab'));};
 A.system=function(){closeMenu();FX.drawer.close();document.body.classList.remove('fx-navopen');S.page='system';scrollTop();fxSync();};
 A.classic=function(){fxExit();};
 A.ccib=function(){closeMenu();FX.drawer.close();document.body.classList.remove('fx-navopen');if(typeof window.buOpenCcib==='function')window.buOpenCcib();};
+A.clot=function(){closeMenu();FX.drawer.close();document.body.classList.remove('fx-navopen');if(typeof window.buOpenClot==='function')window.buOpenClot();};
 A.miba=function(){closeMenu();FX.drawer.close();document.body.classList.remove('fx-navopen');if(typeof window.buOpenMiba==='function')window.buOpenMiba();};
 A.rail=function(){var r=!document.body.classList.contains('fx-rail');document.body.classList.toggle('fx-rail',r);lsSet(LS_RAIL,r?'1':'0');renderNav();};
 A.nav=function(){document.body.classList.toggle('fx-navopen');};
