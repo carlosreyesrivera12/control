@@ -5,6 +5,13 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-05 · Marriage: 10 estilos de color, letra, iconos y botones
+
+**Punto de restauración:** commit `36deec4`.
+
+- Botón «Estilo» con 10 temas probados sobre el álbum real: Marfil clásico, Medianoche dorada, Lavanda suave, Blanco nítido, Nórdico salvia, Terracota mediterránea, Rosa boda, Editorial blanco y negro, Océano profundo, Esmeralda de lujo. Cambian fondo, papel, tapa, letra de títulos y de botones, forma de botones (píldora, recto, cristal), grosor/relleno de iconos y barra de fotos.
+- Se guarda en `cu1/marriage/cfg` (`theme`) para todos; se puede deshacer.
+
 ## 2026-12-05 · Marriage: álbum automático, papelera y botones claros
 
 **Punto de restauración:** commit `3dddab3`.

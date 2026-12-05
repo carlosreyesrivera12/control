@@ -147,6 +147,48 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#2b2622;color:#fff;padding:12px 16px;border-radius:8px;font-size:15px;display:none;gap:12px;align-items:center;z-index:90;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .toast.on{display:flex}
 .toast button{font:inherit;background:#ffd79a;border:0;color:#2b2622;padding:6px 12px;border-radius:5px;cursor:pointer;font-weight:600}
+
+/* ═══ temas (variables) ═══ */
+:root{--bgx:radial-gradient(ellipse at 50% 30%,#efe6da 0%,#ddd0bf 70%,#cfc0ad 100%);--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--title:var(--serif);--iw:1.9;--ifill:none;--br:6px;--bb:rgba(255,255,255,.9);--bbh:#fff;--bl:#d6c8b6;--bsh:none;--tt:none;--ls:0;--onacc:#fff;--tlbg:rgba(255,255,255,.72);--tlr:10px;--tlsh:none;--toolh:#fff;--trbg:rgba(32,26,21,.95);--trink:#fff;--trmut:#d8cbbb;--trline:#5a4a3c;--cardbg:#fffdf9;--optbg:#fff;--cov1:#3a271b;--cov2:#6a4a35;--covink:#e9d3a6;--paper:#fbf7ef;--edge:linear-gradient(#e9e0d2,#d8ccba);--blur:none}
+body{background:var(--bgx);background-attachment:fixed;font-family:var(--ui);color:var(--ink)}
+.top h1,.card h3{font-family:var(--title);color:var(--ink)}
+.top h1 small,.sync{color:var(--mut)}
+svg.i{stroke-width:var(--iw)}svg.i rect,svg.i circle{fill:var(--ifill)}
+.btn{font-size:var(--bfs,15px);padding:8px 12px;gap:7px;border-radius:var(--br);background:var(--bb);border-color:var(--bl);color:var(--ink);box-shadow:var(--bsh);text-transform:var(--tt);letter-spacing:var(--ls);backdrop-filter:var(--blur);transition:background .15s,transform .1s}
+.btn:hover{background:var(--bbh)}.btn:active{transform:scale(.97)}
+.btn.pri,.btn.pri:hover{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.btn.pri:hover{filter:brightness(.93)}
+.nav span{color:var(--mut)}
+.tools{background:var(--tlbg);border-color:var(--bl);border-radius:var(--tlr);box-shadow:var(--tlsh);backdrop-filter:var(--blur)}
+.tools .lbl{color:var(--mut);text-transform:var(--tt);letter-spacing:var(--ls)}
+.tool{font-size:var(--tfs,13px);border-radius:var(--br);color:var(--ink);text-transform:var(--tt);letter-spacing:var(--ls)}.tool:hover{background:var(--toolh);border-color:transparent}
+.tool.ok,.tool.ok:hover{background:var(--acc);color:var(--onacc)}
+.tools .sep{background:var(--bl)}
+.tray{background:var(--trbg)}.tray .th{color:var(--trmut)}.tray .th b{color:var(--trink)}.tray .th .btn{color:var(--trink);border-color:var(--trline);background:transparent;box-shadow:none}
+.card{background:var(--cardbg);color:var(--ink);border-radius:calc(var(--br) + 8px)}
+.card .sub,.opt small{color:var(--mut)}
+.opt{background:var(--optbg);border-color:var(--bl);color:var(--ink);border-radius:calc(var(--br) + 4px)}.opt.on{border-color:var(--acc);background:var(--optbg)}
+.bin div{background:var(--optbg)}
+.page.cover{background-color:var(--cov1);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 5px),radial-gradient(ellipse at 40% 30%,var(--cov2),var(--cov1));color:var(--covink)}
+.cover .frame{border-color:var(--covink);opacity:.45}
+.book:not(.closed):not(.single):before{background:var(--edge)}
+.page{background-color:var(--pg,var(--paper))}
+/* selector de estilo */
+.thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.thc{display:flex;flex-direction:column;align-items:stretch;border:2px solid transparent;border-radius:14px;padding:0;cursor:pointer;text-align:left;background:none;font:inherit;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.thc.on{border-color:var(--acc);box-shadow:0 0 0 4px rgba(0,0,0,.08),0 6px 20px rgba(0,0,0,.18)}
+.thp{flex:1;background:var(--bgx);color:var(--ink);font-family:var(--ui);padding:14px;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.thp .tn{font:600 20px var(--title);text-transform:none;letter-spacing:0}
+.thp .td{font-size:12px;color:var(--mut);line-height:1.35}
+.thp .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.thp .btn{min-height:32px;padding:5px 11px;font-size:11px;pointer-events:none}
+.thp .sw{display:flex;height:18px;border-radius:5px;overflow:hidden}.thp .sw i{flex:1}
+.thp .mini{display:flex;gap:6px}
+.thp .mc{width:46px;height:60px;border-radius:2px 6px 6px 2px;background:radial-gradient(ellipse at 40% 30%,var(--cov2),var(--cov1));color:var(--covink);font:600 9px var(--title);display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.thp .mp{width:46px;height:60px;background:var(--paper);box-shadow:0 3px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.thp .mp b{width:30px;height:22px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);border:3px solid #fff;outline:1px solid rgba(0,0,0,.05);background-clip:padding-box;background-color:var(--acc);opacity:.75}
+.thp .tl{display:flex;gap:4px;background:var(--tlbg);border-radius:var(--tlr);padding:4px;border:1px solid var(--bl)}
+.thp .tool{min-width:46px;min-height:42px;font-size:9.5px;padding:3px;pointer-events:none}
+.thp .tool svg.i{width:18px;height:18px}
 @media(max-width:760px){.top h1{font-size:23px}.tt{height:66px}.tool{min-width:64px;font-size:12px}.top .btn .t{display:none}}
 </style>
 </head>
@@ -155,10 +197,11 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   <h1>Marriage<small id="cnt"></small></h1>
   <button class="btn" id="bUndo" onclick="undo()" disabled title="Deshacer lo último que hiciste"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="t">Deshacer</span></button>
   <button class="btn pri" onclick="$('fi').click()" title="Elegir fotos del ordenador o del teléfono"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span class="t">Subir fotos</span></button>
-  <button class="btn" onclick="openWizard()" title="Colocar todas las fotos en el álbum automáticamente"><svg class="i" viewBox="0 0 24 24"><path d="m4 20 11-11"/><path d="m14 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="m19 11 .7 1.3L21 13l-1.3.7L19 15l-.7-1.3L17 13l1.3-.7z"/></svg><span class="t">Crear álbum automático</span></button>
-  <button class="btn" onclick="slide()" title="Ver todas las fotos una tras otra"><svg class="i" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg><span class="t">Ver presentación</span></button>
+  <button class="btn" onclick="openWizard()" title="Colocar todas las fotos en el álbum automáticamente"><svg class="i" viewBox="0 0 24 24"><path d="m4 20 11-11"/><path d="m14 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="m19 11 .7 1.3L21 13l-1.3.7L19 15l-.7-1.3L17 13l1.3-.7z"/></svg><span class="t">Álbum automático</span></button>
+  <button class="btn" onclick="slide()" title="Ver todas las fotos una tras otra"><svg class="i" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg><span class="t">Presentación</span></button>
   <button class="btn" id="bEdit" onclick="setEdit(!EDIT)" title="Cambiar entre modificar el álbum o solo mirarlo"></button>
   <button class="btn" onclick="openBin()" title="Fotos eliminadas: se pueden recuperar"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="t">Papelera</span><span class="n" id="binN" style="display:none"></span></button>
+  <button class="btn" onclick="openThemes()" title="Cambiar colores, letras y botones del álbum"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.6-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10" r="1.2"/></svg><span class="t">Estilo</span></button>
   <button class="btn" onclick="$('mHelp').classList.add('on')" title="Cómo se usa"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="t">Ayuda</span></button>
   <input type="file" id="fi" accept="image/*" multiple hidden onchange="addFiles(this.files);this.value=''">
   <div class="sync" id="sync">Conectando…</div>
@@ -207,6 +250,12 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   <div class="mfoot"><button class="btn" onclick="$('mWiz').classList.remove('on')">Ahora no</button><button class="btn pri" onclick="runWizard()">Crear álbum</button></div>
 </div></div>
 
+<div class="modal" id="mTheme"><div class="card" style="width:min(1100px,100%)">
+  <h3>Estilo del álbum</h3>
+  <p class="sub">Toca un estilo para probarlo en el álbum. Se guarda solo. Puedes volver al anterior con «Deshacer».</p>
+  <div class="thg" id="thg"></div>
+  <div class="mfoot"><button class="btn pri" onclick="$('mTheme').classList.remove('on')">Listo</button></div>
+</div></div>
 <div class="modal" id="mUp"><div class="card" style="max-width:520px">
   <h3>Subiendo fotos…</h3>
   <p class="sub">No cierres esta ventana hasta que termine.</p>
@@ -349,7 +398,7 @@ function itemHtml(p,it,i){const sel=SEL&&SEL.pid===p.id&&SEL.i===i,st=`left:${it
 function pageHtml(id,side,num){if(!id)return `<div class="page ${side} blank"></div>`;
   if(id==='cover'){const ci=COVER.img&&META[COVER.img]&&!META[COVER.img].del;return `<div class="page R cover" data-pg="cover"><div class="frame"></div><div class="cph" data-cov="${ci?COVER.img:''}">${ci?'':'arrastra aquí una foto para la portada'}</div><h2 ${EDIT?'contenteditable="true"':''} data-cv="t" data-ph="Título">${esc(COVER.t)}</h2><p ${EDIT?'contenteditable="true"':''} data-cv="s" data-ph="Nombres (toca para escribir)">${esc(COVER.s)}</p><p ${EDIT?'contenteditable="true"':''} data-cv="d" data-ph="Fecha y lugar" style="font-size:3.2cqw">${esc(COVER.d)}</p></div>`}
   const p=PAGES[id];if(!p)return `<div class="page ${side} blank"></div>`;
-  return `<div class="page ${side}${p.bg==='#2e2a27'?' dark':''}" data-pg="${p.id}" style="--pg:${p.bg||BGS[0]}">${(p.items||[]).map((it,i)=>itemHtml(p,it,i)).join('')}${!nphotos(p)&&EDIT?'<div class="hint">Hoja vacía:<br>arrastra aquí una foto desde abajo<br>o tócala para ponerla</div>':''}<span class="pnum">${num}</span></div>`}
+  return `<div class="page ${side}${p.bg==='#2e2a27'?' dark':''}" data-pg="${p.id}" style="--pg:${!p.bg||p.bg===BGS[0]?'var(--paper)':p.bg}">${(p.items||[]).map((it,i)=>itemHtml(p,it,i)).join('')}${!nphotos(p)&&EDIT?'<div class="hint">Hoja vacía:<br>arrastra aquí una foto desde abajo<br>o tócala para ponerla</div>':''}<span class="pnum">${num}</span></div>`}
 function bookInner(cur){const S=SEQ();if(single())return pageHtml(S[cur],'R',cur);const s=Math.floor((cur+1)/2);return pageHtml(S[2*s-1],'L',2*s-1)+pageHtml(S[2*s],'R',2*s)}
 function fillImgs(root){root.querySelectorAll('img[data-fid]').forEach(im=>{const f=im.dataset.fid;if(IMG[f])im.src=IMG[f];else{if(TH[f])im.src=TH[f];getImg(f).then(d=>{if(d)im.src=d})}});root.querySelectorAll('[data-cov]').forEach(el=>{const f=el.dataset.cov;if(f)getImg(f).then(d=>{if(d)el.style.backgroundImage='url('+d+')'})})}
 const IC={zoom:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/>',write:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',frame:'<rect x="4" y="4" width="16" height="16" rx="1"/><rect x="7" y="7" width="10" height="8"/>',big:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M9 12h6M12 9v6"/>',small:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/><path d="M9 12h6"/>',rot:'<path d="M20 12a8 8 0 1 1-2.6-5.9L20 8"/><path d="M20 3v5h-5"/>',straight:'<rect x="6" y="6" width="12" height="12"/><path d="M3 21h18"/>',back:'<rect x="9" y="9" width="11" height="11"/><path d="M15 9V4H4v11h5"/>',out:'<path d="M12 4v11m-5-5 5 5 5-5"/><path d="M4 20h16"/>',ok:'<path d="m5 12 5 5 9-10"/>',txt:'<path d="M5 7V5h14v2M12 5v14M9 19h6"/>',layout:'<rect x="3" y="4" width="8" height="7"/><rect x="13" y="4" width="8" height="16"/><rect x="3" y="13" width="8" height="7"/>',color:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.6-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10" r="1"/>',plus:'<path d="M4 5h7v14H4zM13 5h7v14h-7z"/><path d="M16.5 9.5v5M14 12h5"/>',minus:'<path d="M4 5h7v14H4zM13 5h7v14h-7z"/><path d="M6 10l3 4M9 10l-3 4M15 10l3 4M18 10l-3 4"/>',tc:'<path d="M5 19 12 5l7 14M8 14h8"/>',bigA:'<path d="M3 19 9 5l6 14M5.5 14h7M18 8v6M15 11h6"/>',smallA:'<path d="M3 19 9 5l6 14M5.5 14h7M15 11h6"/>'};
@@ -361,7 +410,8 @@ function renderTools(){const T=$('tools');if(!EDIT){T.style.display='none';retur
   else if(o&&o.k==='t')T.innerHTML=`<span class="lbl">Texto elegido:</span>`+tool('write','Escribir','editTxt()')+tool('bigA','Letra más grande','fsz(1.15)')+tool('smallA','Letra más pequeña','fsz(1/1.15)')+tool('tc','Color de letra','tcol()')+tool('rot','Girar','tilt(8)')+tool('straight','Enderezar','tilt(0)')+'<i class="sep"></i>'+tool('out','Quitar texto','toTray()')+tool('ok','Listo','deselect()','ok');
   else if(visiblePages().length)T.innerHTML=`<span class="lbl">Estas hojas:</span>`+tool('layout','Cambiar diseño','relayoutVisible()')+tool('txt','Añadir texto','addText()')+tool('color','Color de hoja','cycleBg()')+'<i class="sep"></i>'+tool('plus','Añadir 2 hojas','addPages()')+tool('minus','Quitar estas hojas','removeVisiblePages()','warn');
   else T.innerHTML=`<span class="lbl" style="padding:10px">Portada: toca el título o los nombres para escribir · arrastra una foto al recuadro</span>`}
-function render(){const a=document.activeElement;if(a&&a.isContentEditable&&$('book').contains(a))a.blur();const S=SEQ();CUR=Math.max(0,Math.min(CUR,S.length-1));const B=$('book'),sg=single();
+let THCUR=null;
+function render(){if(THCUR!==(COVER.theme||'marfil')){THCUR=COVER.theme||'marfil';applyTheme(THCUR)}const a=document.activeElement;if(a&&a.isContentEditable&&$('book').contains(a))a.blur();const S=SEQ();CUR=Math.max(0,Math.min(CUR,S.length-1));const B=$('book'),sg=single();
   if(SEL&&!(PAGES[SEL.pid]&&PAGES[SEL.pid].items[SEL.i]))SEL=null;
   B.className='book'+(sg?' single':'')+(!sg&&spread()===0?' closed':'')+(EDIT?' edit':'');
   B.innerHTML=bookInner(CUR)+(!sg&&spread()>0?'<div class="corner pv" onclick="flip(-1)" title="Hoja anterior"></div>':'')+((sg?CUR<S.length-1:2*spread()<S.length-1)?'<div class="corner nx" onclick="flip(1)" title="Hoja siguiente"></div>':'');
@@ -499,6 +549,33 @@ function openBin(){const L=binned();$('binList').innerHTML=L.length?L.map(m=>`<d
 function restore(fid){const m=META[fid];if(!m)return;snap();delete m.del;saveMeta(m);const v=visiblePages().filter(p=>nphotos(p)<4);if(v.length){addPhotoTo(v[0],fid);savePage(v[0])}openBin();render();toast('Foto recuperada'+(v.length?'':' (está en «Tus fotos»)'))}
 function emptyBin(){const L=binned();if(!L.length)return;if(!confirm('¿Borrar para siempre las '+L.length+' fotos de la papelera?\n\nEsto NO se puede deshacer.'))return;L.forEach(m=>purgeFoto(m.id));openBin();render()}
 
+
+/* ═══ estilos (10 temas) ═══ */
+const FONTS={Manrope:'Manrope:wght@400;600;700',Bodoni:'Bodoni+Moda:ital,wght@0,500;0,600;1,500',Roboto:'Roboto:wght@400;500;700',Fraunces:'Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500',Inter:'Inter:wght@400;500;600',DMSans:'DM+Sans:wght@400;500;700',Playfair:'Playfair+Display:ital,wght@0,500;0,600;1,500',Jost:'Jost:wght@400;500;600',DMSerif:'DM+Serif+Display:ital@0;1'};
+const THEMES=[
+ {id:'marfil',n:'Marfil clásico',d:'Papel crema y cuero marrón. Cálido y tradicional.',f:[],v:{}},
+ {id:'medianoche',n:'Medianoche dorada',d:'Azul noche con oro. Botones redondeados, letra Bodoni. Elegante para fiesta.',f:['Manrope','Bodoni'],v:{'--bgx':'radial-gradient(ellipse at 50% 20%,#232c42 0%,#0d111c 75%)','--ink':'#f1ead9','--mut':'#a9a28f','--acc':'#c9a45c','--onacc':'#1a1409','--bb':'rgba(255,255,255,.06)','--bbh':'rgba(255,255,255,.13)','--bl':'rgba(201,164,92,.35)','--br':'999px','--ui':"'Manrope',system-ui,sans-serif",'--title':"'Bodoni Moda',Georgia,serif",'--iw':'1.5','--tlbg':'rgba(255,255,255,.05)','--tlr':'22px','--toolh':'rgba(201,164,92,.14)','--trbg':'rgba(8,10,16,.94)','--trline':'rgba(201,164,92,.3)','--trmut':'#a9a28f','--cardbg':'#151b2a','--optbg':'#1c2335','--cov1':'#0b1120','--cov2':'#2a3a62','--covink':'#d9b66e','--paper':'#f6f1e7','--edge':'linear-gradient(#2a3146,#1b2132)','--blur':'blur(8px)'}},
+ {id:'lavanda',n:'Lavanda suave',d:'Tonos lila, botones tipo píldora y iconos rellenos. Estilo Material de Android.',f:['Roboto','Fraunces'],v:{'--bgx':'linear-gradient(180deg,#f7f2fb,#ece4f4)','--ink':'#1d1b20','--mut':'#625b71','--acc':'#6750a4','--bb':'#ece6f0','--bbh':'#e3d9f2','--bl':'transparent','--br':'20px','--ui':"'Roboto',system-ui,sans-serif",'--title':"'Fraunces',Georgia,serif",'--iw':'2','--ifill':'rgba(103,80,164,.18)','--tlbg':'#f3edf7','--tlr':'28px','--tlsh':'0 1px 3px rgba(0,0,0,.12),0 4px 12px rgba(103,80,164,.08)','--toolh':'#e8def8','--trbg':'#2b2930','--trmut':'#cac4d0','--trline':'#49454f','--cardbg':'#fef7ff','--optbg':'#f7f2fa','--cov1':'#3d2a73','--cov2':'#8a72c9','--covink':'#f3edff','--paper':'#fffbfe','--edge':'linear-gradient(#e7e0ec,#d8d0e0)'}},
+ {id:'cupertino',n:'Blanco nítido',d:'Blanco y gris perla con azul. Limpio y luminoso, como las apps de Apple.',f:['Inter'],v:{'--bgx':'linear-gradient(180deg,#fbfbfd,#ececf0)','--ink':'#1d1d1f','--mut':'#6e6e73','--acc':'#0071e3','--bb':'#ffffff','--bbh':'#f5f5f7','--bl':'rgba(0,0,0,.08)','--br':'980px','--bsh':'0 1px 2px rgba(0,0,0,.06)','--ui':"-apple-system,'Inter',system-ui,sans-serif",'--title':"-apple-system,'Inter',system-ui,sans-serif",'--iw':'1.5','--tlbg':'rgba(255,255,255,.78)','--tlr':'20px','--tlsh':'0 10px 30px rgba(0,0,0,.08)','--toolh':'#f2f2f4','--trbg':'rgba(29,29,31,.9)','--cardbg':'#ffffff','--optbg':'#fbfbfd','--cov1':'#1d1d1f','--cov2':'#48484c','--covink':'#f5f5f7','--paper':'#ffffff','--edge':'linear-gradient(#ededf0,#dcdce1)','--blur':'saturate(180%) blur(16px)'}},
+ {id:'nordico',n:'Nórdico salvia',d:'Verde salvia y lino. Sobrio, esquinas rectas, estilo escandinavo.',f:['Manrope','Fraunces'],v:{'--bgx':'linear-gradient(180deg,#eceee7,#d9ddd1)','--ink':'#26302a','--mut':'#6b756c','--acc':'#5e7a63','--bb':'#f7f6f1','--bbh':'#ffffff','--bl':'#c9cec2','--br':'4px','--ui':"'Manrope',system-ui,sans-serif",'--title':"'Fraunces',Georgia,serif",'--iw':'1.6','--tlbg':'#f4f3ee','--tlr':'6px','--toolh':'#e6e9df','--trbg':'#26302a','--trmut':'#b9c2b5','--trline':'#47544a','--cardbg':'#f7f6f1','--cov1':'#34443a','--cov2':'#71897a','--covink':'#eef0e6','--paper':'#fbfaf5','--edge':'linear-gradient(#dfe2d8,#cfd4c7)'}},
+ {id:'terracota',n:'Terracota mediterránea',d:'Barro, arena y canela. Cálido y alegre, letra Playfair.',f:['DMSans','Playfair'],v:{'--bgx':'radial-gradient(ellipse at 50% 20%,#f6e8d8,#e2c4a6)','--ink':'#3a2418','--mut':'#8a6650','--acc':'#b5552f','--bb':'#fff8ef','--bbh':'#ffffff','--bl':'#e0c2a4','--br':'12px','--ui':"'DM Sans',system-ui,sans-serif",'--title':"'Playfair Display',Georgia,serif",'--iw':'1.8','--ifill':'rgba(181,85,47,.12)','--tlbg':'#fff4e6','--tlr':'16px','--toolh':'#fbe3cc','--trbg':'#3a2418','--trmut':'#e6c9b0','--trline':'#6d4733','--cardbg':'#fffaf3','--cov1':'#6e2d12','--cov2':'#c4703f','--covink':'#ffe8cf','--paper':'#fff8ee','--edge':'linear-gradient(#ecd5bd,#dcbc9c)'}},
+ {id:'rosa',n:'Rosa boda',d:'Rosa empolvado y oro rosa. Romántico y delicado, tapa clara.',f:['Jost'],v:{'--bgx':'radial-gradient(ellipse at 50% 20%,#fdf3f2,#efd7d6)','--ink':'#4a2f35','--mut':'#9a7a80','--acc':'#b76e79','--bb':'#ffffff','--bbh':'#fff6f6','--bl':'#ecd0d2','--br':'999px','--ui':"'Jost',system-ui,sans-serif",'--iw':'1.4','--tlbg':'rgba(255,255,255,.82)','--tlr':'24px','--tlsh':'0 6px 24px rgba(183,110,121,.15)','--toolh':'#fbecec','--trbg':'#4a2f35','--trmut':'#e8cfd3','--trline':'#6e4d54','--cardbg':'#fffafa','--optbg':'#ffffff','--cov1':'#e3c3bd','--cov2':'#fbeeea','--covink':'#8a4f5a','--paper':'#fffdfc','--edge':'linear-gradient(#f1dede,#e3c6c6)'}},
+ {id:'editorial',n:'Editorial blanco y negro',d:'Como una revista de moda: negro puro, sin curvas, letras en mayúsculas.',f:['Inter','Bodoni'],v:{'--bgx':'#f2f2f0','--ink':'#0a0a0a','--mut':'#555555','--acc':'#0a0a0a','--bb':'#ffffff','--bbh':'#f2f2f0','--bl':'#0a0a0a','--br':'0px','--tt':'uppercase','--ls':'.05em','--bfs':'12px','--tfs':'11px','--ui':"'Inter',system-ui,sans-serif",'--title':"'Bodoni Moda',Georgia,serif",'--iw':'1.25','--tlbg':'#ffffff','--tlr':'0px','--toolh':'#efefed','--trbg':'#0a0a0a','--trmut':'#aaaaaa','--trline':'#444444','--cardbg':'#ffffff','--optbg':'#ffffff','--cov1':'#0a0a0a','--cov2':'#2a2a2a','--covink':'#ffffff','--paper':'#ffffff','--edge':'linear-gradient(#e6e6e6,#d4d4d4)'}},
+ {id:'oceano',n:'Océano profundo',d:'Verde azulado oscuro con turquesa y botones de cristal. Moderno.',f:['Manrope','Fraunces'],v:{'--bgx':'radial-gradient(ellipse at 50% 15%,#145060,#06181e 75%)','--ink':'#e6f4f1','--mut':'#8fb3b0','--acc':'#3dd6c6','--onacc':'#04201f','--bb':'rgba(255,255,255,.07)','--bbh':'rgba(255,255,255,.14)','--bl':'rgba(255,255,255,.14)','--br':'14px','--bsh':'inset 0 1px 0 rgba(255,255,255,.08)','--ui':"'Manrope',system-ui,sans-serif",'--title':"'Fraunces',Georgia,serif",'--iw':'1.7','--tlbg':'rgba(255,255,255,.06)','--tlr':'18px','--toolh':'rgba(61,214,198,.12)','--trbg':'rgba(3,16,20,.92)','--trmut':'#8fb3b0','--trline':'rgba(255,255,255,.15)','--cardbg':'#0d2a31','--optbg':'#123740','--cov1':'#04232a','--cov2':'#127a7f','--covink':'#bff3ea','--paper':'#f6fbfa','--edge':'linear-gradient(#1d4a52,#123139)','--blur':'blur(10px)'}},
+ {id:'esmeralda',n:'Esmeralda de lujo',d:'Verde bosque y champán, mayúsculas espaciadas. Como una joyería.',f:['Jost','DMSerif'],v:{'--bgx':'radial-gradient(ellipse at 50% 20%,#24453a,#0c1a15 75%)','--ink':'#efe7d2','--mut':'#a8b3a2','--acc':'#d8c08a','--onacc':'#1a1607','--bb':'transparent','--bbh':'rgba(216,192,138,.1)','--bl':'rgba(216,192,138,.45)','--br':'2px','--tt':'uppercase','--ls':'.1em','--bfs':'12px','--tfs':'10.5px','--ui':"'Jost',system-ui,sans-serif",'--title':"'DM Serif Display',Georgia,serif",'--iw':'1.3','--tlbg':'rgba(0,0,0,.22)','--tlr':'2px','--toolh':'rgba(216,192,138,.12)','--trbg':'#0b1712','--trmut':'#a8b3a2','--trline':'rgba(216,192,138,.3)','--cardbg':'#14281f','--optbg':'#1a3328','--cov1':'#0d2219','--cov2':'#2f6650','--covink':'#e3cf9b','--paper':'#faf6ec','--edge':'linear-gradient(#2a4a3c,#1a3328)'}}];
+const loadedF=new Set();
+function loadFonts(list){const need=list.filter(f=>!loadedF.has(f));if(!need.length)return;need.forEach(f=>loadedF.add(f));const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+need.map(f=>'family='+FONTS[f]).join('&')+'&display=swap';document.head.appendChild(l)}
+const THV=[...new Set(THEMES.flatMap(t=>Object.keys(t.v)))];
+function applyTheme(id){const t=THEMES.find(x=>x.id===id)||THEMES[0],st=document.documentElement.style;THV.forEach(k=>st.removeProperty(k));Object.entries(t.v).forEach(([k,v])=>st.setProperty(k,v));loadFonts(t.f)}
+function thVars(t){return Object.entries(t.v).map(([k,v])=>k+':'+v.replace(/"/g,"'")).join(';')}
+function openThemes(){loadFonts(THEMES.flatMap(t=>t.f));const cur=COVER.theme||'marfil';
+  $('thg').innerHTML=THEMES.map((t,i)=>`<button class="thc${t.id===cur?' on':''}" onclick="pickTheme('${t.id}')" title="${t.n}"><div class="thp" style="${thVars(t)}"><div class="tn">${i+1}. ${t.n}</div><div class="td">${t.d}</div>
+    <div class="sw"><i style="background:var(--acc)"></i><i style="background:var(--ink)"></i><i style="background:var(--paper)"></i><i style="background:var(--cov2)"></i><i style="background:var(--cov1)"></i></div>
+    <div class="mini"><div class="mc">Nuestra<br>boda</div><div class="mp"><b></b></div><div class="mp"><b style="transform:rotate(-5deg)"></b></div></div>
+    <div class="row"><span class="btn pri">${ic('out').replace('class="i"','class="i" style="transform:rotate(180deg)"')}Subir fotos</span><span class="btn">${ic('layout')}Diseño</span></div>
+    <div class="tl"><span class="tool">${ic('big')}<span>Grande</span></span><span class="tool">${ic('rot')}<span>Girar</span></span><span class="tool">${ic('write')}<span>Escribir</span></span><span class="tool ok">${ic('ok')}<span>Listo</span></span></div></div></button>`).join('');
+  $('mTheme').classList.add('on')}
+function pickTheme(id){if(COVER.theme===id)return;snap();COVER.theme=id;saveCover();applyTheme(id);document.querySelectorAll('.thc').forEach((b,i)=>b.classList.toggle('on',THEMES[i].id===id))}
 let TT=null;
 function toast(t,undoFn){$('toastT').textContent=t;$('toast').classList.add('on');$('toastB').style.display=undoFn?'':'none';$('toastB').onclick=()=>{$('toast').classList.remove('on');undoFn&&undoFn()};clearTimeout(TT);TT=setTimeout(()=>$('toast').classList.remove('on'),8000)}
 function rotateImg(id,deg){getImg(id).then(d=>{if(!d)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),q=deg%180!==0;c.width=q?im.height:im.width;c.height=q?im.width:im.height;const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(im,-im.width/2,-im.height/2);const nd=c.toDataURL('image/jpeg',.88);saveImg(id,nd);
