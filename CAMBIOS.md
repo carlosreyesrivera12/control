@@ -5,6 +5,16 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-05 · Marriage: álbum tipo libro
+
+**Punto de restauración:** commit `93623a1`.
+
+- Rediseño completo de `MARRIAGE.html`: libro con portada de tapa (título, nombres, fecha y foto editables en la propia tapa), doble página con lomo y papel, animación de pasar hoja (botones, esquinas, flechas o deslizando), una hoja por vez en móvil.
+- Fotos libres en la hoja: tocar para seleccionar, arrastrar para mover (también a la otra hoja), tirador para tamaño y otro para girar; barra flotante: Ampliar, Texto, estilo (Polaroid / Sin marco / Esquinas / Cinta), Atrás, Quitar de la hoja, Eliminar.
+- Bandeja «Tus fotos»: tocar una foto la pone en la hoja visible; arrastrarla la coloca donde se suelta (o en la portada). Textos manuscritos libres en la hoja, color de hoja, recolocar, añadir/quitar hojas.
+- Datos nuevos en `cu1/marriage/pages`; las fotos ya subidas se colocan solas en hojas la primera vez.
+- Quitado: vista cuadrícula, «Mover antes/después», «Posición», «Página entera», selector de fotos por página.
+
 ## 2026-12-05 · Marriage: edición de fotos
 
 **Punto de restauración:** commit `ba37b33`.
