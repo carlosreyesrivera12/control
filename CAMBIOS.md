@@ -5,6 +5,16 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-05 · Marriage: menos ruido y jerarquía de espacios
+
+**Punto de restauración:** commit `cbc98f2`.
+
+- Escala de espacios 4·8·12·16·24·32 y alturas fijas por zona (barra 64, navegación 44, herramientas 68, «Tus fotos» 118): el libro no se mueve al elegir una foto y todo cabe sin scroll desde 720 px de alto.
+- Barra superior en 3 niveles: título + estado (punto de color) · utilidades (Deshacer, Papelera, Ayuda) · acciones (Solo mirar, Presentación, Estilo, Álbum automático) y una sola acción principal rellena (Subir fotos). Botones secundarios sin borde.
+- Herramientas sin etiquetas «Foto elegida/Estas hojas» ni líneas separadoras; grupos separados por espacio. «Quitar estas hojas» sin rojo.
+- «Tus fotos»: solo marca las que faltan; texto corto. Aviso (toast) arriba a la derecha, sin tapar el libro ni las herramientas. «escribe aquí…» solo mientras se escribe.
+- Probado en 1280×720, 1440×900, 1180×820, 1024×768 y 390×844.
+
 ## 2026-12-05 · Marriage: 10 estilos de color, letra, iconos y botones
 
 **Punto de restauración:** commit `36deec4`.

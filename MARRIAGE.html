@@ -68,7 +68,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .it.st-pol .cap:empty{display:block;min-height:7cqw}
 .cap[contenteditable]:focus{background:#fff8e6}
 .cap[contenteditable]:empty{display:block;min-height:6cqw}
-.cap[contenteditable]:empty:before{content:"escribe aquí…";color:#b9ad9f}
+.cap[contenteditable]:focus:empty:before{content:"escribe aquí…";color:#b9ad9f}
 .it.tx{padding:1% 2%}
 .it.tx .txt{font:700 var(--fs,6cqw)/1.05 var(--hand);color:var(--tc,#3b332c);text-align:center;white-space:pre-wrap;outline:none;word-break:break-word}
 .page.dark .it.tx .txt{--tc:#f2e8d8}
@@ -92,7 +92,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .corner.pv{left:0;background:linear-gradient(225deg,transparent 50%,rgba(0,0,0,.07) 50%,#efe6d6 62%,#f8f2e8)}
 .corner:hover{width:9%}
 .nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 8px;flex-wrap:wrap}
-.nav span{font:italic 17px var(--serif);color:#5f5449;min-width:130px;text-align:center}
+#pinfo{font:italic 17px var(--serif);color:#5f5449;min-width:130px;text-align:center}
 .tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:stretch;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:10px;padding:6px;max-width:min(98vw,1320px)}
 .tools .lbl{align-self:center;font-size:14px;font-weight:600;padding:0 8px;color:#5f5449}
 .tool{font:inherit;font-size:13px;min-width:66px;min-height:58px;padding:5px 7px;border:1px solid transparent;background:none;color:var(--ink);border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.1;text-align:center}
@@ -157,7 +157,7 @@ svg.i{stroke-width:var(--iw)}svg.i rect,svg.i circle{fill:var(--ifill)}
 .btn{font-size:var(--bfs,15px);padding:8px 12px;gap:7px;border-radius:var(--br);background:var(--bb);border-color:var(--bl);color:var(--ink);box-shadow:var(--bsh);text-transform:var(--tt);letter-spacing:var(--ls);backdrop-filter:var(--blur);transition:background .15s,transform .1s}
 .btn:hover{background:var(--bbh)}.btn:active{transform:scale(.97)}
 .btn.pri,.btn.pri:hover{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.btn.pri:hover{filter:brightness(.93)}
-.nav span{color:var(--mut)}
+#pinfo{color:var(--mut)}
 .tools{background:var(--tlbg);border-color:var(--bl);border-radius:var(--tlr);box-shadow:var(--tlsh);backdrop-filter:var(--blur)}
 .tools .lbl{color:var(--mut);text-transform:var(--tt);letter-spacing:var(--ls)}
 .tool{font-size:var(--tfs,13px);border-radius:var(--br);color:var(--ink);text-transform:var(--tt);letter-spacing:var(--ls)}.tool:hover{background:var(--toolh);border-color:transparent}
@@ -189,29 +189,72 @@ svg.i{stroke-width:var(--iw)}svg.i rect,svg.i circle{fill:var(--ifill)}
 .thp .tl{display:flex;gap:4px;background:var(--tlbg);border-radius:var(--tlr);padding:4px;border:1px solid var(--bl)}
 .thp .tool{min-width:46px;min-height:42px;font-size:9.5px;padding:3px;pointer-events:none}
 .thp .tool svg.i{width:18px;height:18px}
+
+/* ═══ espacios y jerarquía (escala 4·8·12·16·24·32) ═══ */
+:root{--topH:64px;--navH:44px;--toolH:68px;--trayH:118px}
+.top{display:flex;align-items:center;gap:8px;height:var(--topH);padding:0 24px;flex-wrap:nowrap}
+.brand{margin-right:auto;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.top h1{margin:0;font-size:26px;line-height:1.05}
+.meta{display:flex;gap:12px;font-size:12px;color:var(--mut);white-space:nowrap}
+.meta #sync{color:var(--mut);opacity:.75;width:auto;margin:0;text-align:left}
+.meta #sync.err{color:var(--mut)}
+.meta #sync:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#58a55c;margin-right:6px;vertical-align:1px}
+.meta #sync.err:before{background:#d08a3a}
+.grp{display:flex;align-items:center;gap:4px}
+.vr{width:1px;height:24px;background:var(--bl);opacity:.7;margin:0 8px;flex:none}
+.btn{min-height:40px}
+.btn.gh{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
+.btn.gh:hover{background:var(--toolh)}
+.btn.gh:disabled{background:transparent}
+.stage{padding:16px 16px 16px}
+.book{width:min(96vw,calc((100vh - 372px) * 1.5),1300px)}
+.book.single{width:min(94vw,calc((100vh - 372px) * .75))}
+.nav{height:var(--navH);margin:16px 0 12px;gap:8px}
+#pinfo{min-width:150px;font-size:16px}
+.tools{height:var(--toolH);flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:2px;padding:4px 8px;align-items:center;border-color:transparent;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools .gap{width:16px;flex:none}
+.tool.warn{color:var(--mut)}
+.tools .note{font-size:14px;color:var(--mut);padding:0 16px;white-space:nowrap}
+.tool{min-height:56px;flex:none}
+.tray{height:var(--trayH);padding:12px 24px 14px;margin-top:0}
+.tray .th{margin-bottom:8px;gap:12px;font-size:13px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.tray .th b{font-size:14px;font-weight:600}
+.tray .th .btn{min-height:28px;padding:2px 10px;font-size:12px}
+.strip{gap:6px}
+.tt{height:72px;border-radius:4px}
+.tt .bd{left:4px;bottom:4px;font-size:10px;padding:1px 5px}
+.toast{top:calc(var(--topH) + 8px);left:auto;right:24px;transform:none}
+@media(max-width:1180px){.grp.u .btn.gh .t{display:none}.grp .btn.gh{padding:8px 9px}.top{padding:0 16px}}
+@media(max-width:920px){.grp .btn.gh .t{display:none}}
+@media(max-width:760px){.top{height:auto;flex-wrap:wrap;padding:8px 12px;row-gap:4px}.brand{width:100%}.grp{flex:1;justify-content:space-between}.nav .t{display:none}#pinfo{min-width:0}.book.single{width:min(94vw,calc((100vh - 420px) * .75))}.vr{display:none}.tray{padding:10px 12px 12px}.toast{right:12px;left:12px}}
 @media(max-width:760px){.top h1{font-size:23px}.tt{height:66px}.tool{min-width:64px;font-size:12px}.top .btn .t{display:none}}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>Marriage<small id="cnt"></small></h1>
-  <button class="btn" id="bUndo" onclick="undo()" disabled title="Deshacer lo último que hiciste"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="t">Deshacer</span></button>
-  <button class="btn pri" onclick="$('fi').click()" title="Elegir fotos del ordenador o del teléfono"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span class="t">Subir fotos</span></button>
-  <button class="btn" onclick="openWizard()" title="Colocar todas las fotos en el álbum automáticamente"><svg class="i" viewBox="0 0 24 24"><path d="m4 20 11-11"/><path d="m14 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="m19 11 .7 1.3L21 13l-1.3.7L19 15l-.7-1.3L17 13l1.3-.7z"/></svg><span class="t">Álbum automático</span></button>
-  <button class="btn" onclick="slide()" title="Ver todas las fotos una tras otra"><svg class="i" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg><span class="t">Presentación</span></button>
-  <button class="btn" id="bEdit" onclick="setEdit(!EDIT)" title="Cambiar entre modificar el álbum o solo mirarlo"></button>
-  <button class="btn" onclick="openBin()" title="Fotos eliminadas: se pueden recuperar"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="t">Papelera</span><span class="n" id="binN" style="display:none"></span></button>
-  <button class="btn" onclick="openThemes()" title="Cambiar colores, letras y botones del álbum"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.6-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10" r="1.2"/></svg><span class="t">Estilo</span></button>
-  <button class="btn" onclick="$('mHelp').classList.add('on')" title="Cómo se usa"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="t">Ayuda</span></button>
+  <div class="brand"><h1>Marriage</h1><div class="meta"><span id="cnt"></span><span id="sync">Conectando…</span></div></div>
+  <div class="grp u">
+    <button class="btn gh" id="bUndo" onclick="undo()" disabled title="Deshacer lo último que hiciste"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="t">Deshacer</span></button>
+    <button class="btn gh" onclick="openBin()" title="Fotos eliminadas: se pueden recuperar"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="t">Papelera</span><span class="n" id="binN" style="display:none"></span></button>
+    <button class="btn gh" onclick="$('mHelp').classList.add('on')" title="Cómo se usa"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="t">Ayuda</span></button>
+  </div>
+  <i class="vr"></i>
+  <div class="grp">
+    <button class="btn gh" id="bEdit" onclick="setEdit(!EDIT)" title="Cambiar entre modificar el álbum o solo mirarlo"></button>
+    <button class="btn gh" onclick="slide()" title="Ver todas las fotos una tras otra"><svg class="i" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg><span class="t">Presentación</span></button>
+    <button class="btn gh" onclick="openThemes()" title="Cambiar colores, letras y botones del álbum"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.6-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10" r="1.2"/></svg><span class="t">Estilo</span></button>
+    <button class="btn gh" onclick="openWizard()" title="Colocar todas las fotos en el álbum automáticamente"><svg class="i" viewBox="0 0 24 24"><path d="m4 20 11-11"/><path d="m14 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="m19 11 .7 1.3L21 13l-1.3.7L19 15l-.7-1.3L17 13l1.3-.7z"/></svg><span class="t">Álbum automático</span></button>
+    <button class="btn pri" onclick="$('fi').click()" title="Elegir fotos del ordenador o del teléfono"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span class="t">Subir fotos</span></button>
+  </div>
   <input type="file" id="fi" accept="image/*" multiple hidden onchange="addFiles(this.files);this.value=''">
-  <div class="sync" id="sync">Conectando…</div>
 </div>
 <div class="stage" id="stage">
   <div class="book" id="book"></div>
   <div class="nav">
-    <button class="btn" id="bPrev" onclick="flip(-1)"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Hoja anterior</button>
+    <button class="btn gh" id="bPrev" onclick="flip(-1)"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span class="t">Hoja anterior</span></button>
     <span id="pinfo"></span>
-    <button class="btn" id="bNext" onclick="flip(1)">Hoja siguiente<svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="btn gh" id="bNext" onclick="flip(1)"><span class="t">Hoja siguiente</span><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
   <div class="tools" id="tools"></div>
 </div>
@@ -334,10 +377,10 @@ function getImg(id){if(IMG[id])return Promise.resolve(IMG[id]);if(MODE==='fb')re
 function getTh(id){if(TH[id])return Promise.resolve(TH[id]);if(IMG[id])return Promise.resolve(IMG[id]);const p=MODE==='fb'?REF.child('th/'+id).once('value').then(s=>{const v=s.val();return v&&v.d}):idbOp('th','readonly',s=>s.get(id));return p.then(d=>d?(TH[id]=d):getImg(id))}
 let RT=null;function later(){clearTimeout(RT);RT=setTimeout(()=>{if(OP||UPL||document.activeElement&&document.activeElement.isContentEditable)return later();render()},80)}
 function boot(){let db=null;try{db=parent.buMarriageFb&&parent.buMarriageFb()}catch(e){}
-  if(!(db&&db.ref))return local('Modo local (sin sesión): solo se guarda en este aparato');
+  if(!(db&&db.ref))return local('Guardado solo en este aparato');
   REF=db.ref('cu1/marriage');let pend=3,failed=false;
   const done=()=>{if(--pend===0){MODE='fb';setSync('ok','Guardado en la nube');migrate();render()}};
-  const fail=()=>{if(failed)return;failed=true;local('Sin permiso en la nube: solo se guarda en este aparato')};
+  const fail=()=>{if(failed)return;failed=true;local('Guardado solo en este aparato (sin acceso a la nube)')};
   const parse=v=>{const o={};Object.keys(v||{}).forEach(k=>{try{o[k]=JSON.parse(v[k].j)}catch(e){}});return o};
   let f1=1,f2=1,f3=1;
   REF.child('cfg').on('value',s=>{if(failed)return;const v=s.val();if(v&&v.j)try{COVER=Object.assign(COVER,JSON.parse(v.j))}catch(e){}if(f1){f1=0;done()}else later()},fail);
@@ -406,10 +449,10 @@ const ic=k=>`<svg class="i" viewBox="0 0 24 24">${IC[k]}</svg>`;
 const tool=(k,label,fn,cls)=>`<button class="tool ${cls||''}" onclick="${fn}" title="${label}">${ic(k)}<span>${label}</span></button>`;
 function curItem(){const p=SEL&&PAGES[SEL.pid];return p?[p,p.items[SEL.i]]:[]}
 function renderTools(){const T=$('tools');if(!EDIT){T.style.display='none';return}T.style.display='flex';const [p,o]=curItem();
-  if(o&&o.k==='p')T.innerHTML=`<span class="lbl">Foto elegida:</span>`+tool('zoom','Ver en grande',`openLb('${o.fid}')`)+tool('write','Escribir debajo','editCap()')+tool('frame','Marco: '+STYN[o.st||'pol'],'cycleSt()')+'<i class="sep"></i>'+tool('big','Más grande','resize(1.15)')+tool('small','Más pequeña','resize(1/1.15)')+tool('rot','Girar','tilt(15)')+tool('straight','Enderezar','tilt(0)')+tool('back','Poner detrás','toBack()')+'<i class="sep"></i>'+tool('out','Sacar de la hoja','toTray()')+tool('ok','Listo','deselect()','ok');
-  else if(o&&o.k==='t')T.innerHTML=`<span class="lbl">Texto elegido:</span>`+tool('write','Escribir','editTxt()')+tool('bigA','Letra más grande','fsz(1.15)')+tool('smallA','Letra más pequeña','fsz(1/1.15)')+tool('tc','Color de letra','tcol()')+tool('rot','Girar','tilt(8)')+tool('straight','Enderezar','tilt(0)')+'<i class="sep"></i>'+tool('out','Quitar texto','toTray()')+tool('ok','Listo','deselect()','ok');
-  else if(visiblePages().length)T.innerHTML=`<span class="lbl">Estas hojas:</span>`+tool('layout','Cambiar diseño','relayoutVisible()')+tool('txt','Añadir texto','addText()')+tool('color','Color de hoja','cycleBg()')+'<i class="sep"></i>'+tool('plus','Añadir 2 hojas','addPages()')+tool('minus','Quitar estas hojas','removeVisiblePages()','warn');
-  else T.innerHTML=`<span class="lbl" style="padding:10px">Portada: toca el título o los nombres para escribir · arrastra una foto al recuadro</span>`}
+  if(o&&o.k==='p')T.innerHTML=tool('zoom','Ver en grande',`openLb('${o.fid}')`)+tool('write','Escribir debajo','editCap()')+tool('frame','Marco: '+STYN[o.st||'pol'],'cycleSt()')+'<i class="gap"></i>'+tool('big','Más grande','resize(1.15)')+tool('small','Más pequeña','resize(1/1.15)')+tool('rot','Girar','tilt(15)')+tool('straight','Enderezar','tilt(0)')+tool('back','Poner detrás','toBack()')+'<i class="gap"></i>'+tool('out','Sacar de la hoja','toTray()')+tool('ok','Listo','deselect()','ok');
+  else if(o&&o.k==='t')T.innerHTML=tool('write','Escribir','editTxt()')+tool('bigA','Letra más grande','fsz(1.15)')+tool('smallA','Letra más pequeña','fsz(1/1.15)')+tool('tc','Color de letra','tcol()')+tool('rot','Girar','tilt(8)')+tool('straight','Enderezar','tilt(0)')+'<i class="gap"></i>'+tool('out','Quitar texto','toTray()')+tool('ok','Listo','deselect()','ok');
+  else if(visiblePages().length)T.innerHTML=tool('layout','Cambiar diseño','relayoutVisible()')+tool('txt','Añadir texto','addText()')+tool('color','Color de hoja','cycleBg()')+'<i class="gap"></i>'+tool('plus','Añadir 2 hojas','addPages()')+tool('minus','Quitar estas hojas','removeVisiblePages()','warn');
+  else T.innerHTML=`<span class="note">Portada · toca el título o los nombres para escribir, y arrastra una foto al recuadro</span>`}
 let THCUR=null;
 function render(){if(THCUR!==(COVER.theme||'marfil')){THCUR=COVER.theme||'marfil';applyTheme(THCUR)}const a=document.activeElement;if(a&&a.isContentEditable&&$('book').contains(a))a.blur();const S=SEQ();CUR=Math.max(0,Math.min(CUR,S.length-1));const B=$('book'),sg=single();
   if(SEL&&!(PAGES[SEL.pid]&&PAGES[SEL.pid].items[SEL.i]))SEL=null;
@@ -420,7 +463,7 @@ function render(){if(THCUR!==(COVER.theme||'marfil')){THCUR=COVER.theme||'marfil
   $('pinfo').textContent=sg?(CUR?'Hoja '+CUR+' de '+last:'Portada'):(s?'Hojas '+(2*s-1)+(S[2*s]?' y '+(2*s):'')+' de '+last:'Portada');
   $('tray').style.display=EDIT?'':'none';
   $('bEdit').innerHTML=EDIT?'<svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="t">Solo mirar</span>':'<svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span class="t">Modificar álbum</span>';
-  const n=photos().length;$('cnt').textContent=n?n+' fotos':'';const b=binned().length;$('binN').style.display=b?'':'none';$('binN').textContent=b;
+  const n=photos().length;$('cnt').textContent=n?n+' fotos':'Sin fotos';const b=binned().length;$('binN').style.display=b?'':'none';$('binN').textContent=b;
   bindEditable(B);renderTools();renderTray()}
 function setEdit(v){EDIT=v;SEL=null;render()}
 function bindEditable(B){
@@ -490,8 +533,8 @@ let RZ=null;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(render
 
 /* ═══ bandeja: tocar para poner, arrastrar a la hoja o sobre otra foto ═══ */
 function renderTray(){if(!EDIT)return;const pm=placedMap(),all=photos(),L=all.filter(m=>!FREEONLY||!pm[m.id]),free=all.filter(m=>!pm[m.id]).length;
-  $('trInfo').textContent=all.length?(free?free+' fotos aún no están en el álbum · ':'Todas las fotos están en el álbum · ')+'toca una foto o arrástrala a la hoja':'Pulsa «Subir fotos» para empezar';$('bFree').classList.toggle('on',FREEONLY);$('bFree').style.display=free?'':'none';
-  $('strip').innerHTML=L.map(m=>`<div class="tt${pm[m.id]?'':' free'}" data-fid="${m.id}" title="${pm[m.id]?'Está en la hoja '+pm[m.id]:'Aún no está en el álbum'}"><img alt="" data-tf="${m.id}"><span class="bd">${pm[m.id]?'hoja '+pm[m.id]:'falta'}</span></div>`).join('');
+  $('trInfo').textContent=all.length?(free?free+' sin colocar · ':'')+'toca o arrastra una foto a la hoja':'Pulsa «Subir fotos» para empezar';$('bFree').classList.toggle('on',FREEONLY);$('bFree').style.display=free?'':'none';
+  $('strip').innerHTML=L.map(m=>`<div class="tt${pm[m.id]?'':' free'}" data-fid="${m.id}" title="${pm[m.id]?'Está en la hoja '+pm[m.id]:'Aún no está en el álbum'}"><img alt="" data-tf="${m.id}">${pm[m.id]?'':'<span class="bd">falta</span>'}</div>`).join('');
   $('strip').querySelectorAll('img[data-tf]').forEach(im=>getTh(im.dataset.tf).then(d=>{if(d)im.src=d}))}
 let TD=null;
 $('strip').addEventListener('pointerdown',e=>{const t=e.target.closest('.tt');if(!t)return;TD={fid:t.dataset.fid,x:e.clientX,y:e.clientY,id:e.pointerId,mouse:e.pointerType==='mouse',g:null}});
