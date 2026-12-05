@@ -5,6 +5,15 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-05 · Marriage: panel izquierdo y álbum más grande
+
+**Punto de restauración:** commit `6ec0450`.
+
+- Quitado el título «Marriage» interno (ya lo dice la cabecera) y la barra superior.
+- Panel izquierdo de arriba abajo por importancia: Subir fotos (principal) y Álbum automático · herramientas de la foto/hoja elegida · «Tus fotos» en cuadrícula con scroll · barra pequeña (Deshacer, Ver, Solo mirar, Estilo, Papelera, Ayuda) y estado de guardado.
+- El libro ocupa todo el resto de la pantalla (en 1190×620: 786 px de ancho; antes ~520). Arrastrar una foto del panel hacia la derecha la pone en la hoja.
+- En pantallas bajas el panel se compacta; en móvil el panel va debajo del libro.
+
 ## 2026-12-05 · Marriage: menos ruido y jerarquía de espacios
 
 **Punto de restauración:** commit `cbc98f2`.
