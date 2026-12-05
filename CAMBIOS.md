@@ -5,6 +5,14 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-05 · Marriage: edición de fotos
+
+**Punto de restauración:** commit `ba37b33`.
+
+- En cada foto (álbum y «Organizar»): texto debajo editable tocándolo, Ampliar/editar, Girar, Página entera, Eliminar (con «Deshacer»).
+- Visor: zoom (+/−, rueda, pellizco, doble toque, arrastrar), deslizar para pasar, texto largo debajo, girar, foto completa/recortada, página entera, mover antes/después o a una posición, usar de portada, descargar, eliminar.
+- «Organizar»: arrastrar para ordenar, ◀ ▶, seleccionar varias y eliminar. Selector de fotos por página (automático, 1–4). Portada con foto de fondo.
+
 ## 2026-12-05 · Reglas RTDB para MIBA, CCIB, CLOT y Marriage
 
 - Nodos `cu1/miba`, `cu1/ccib`, `cu1/clot` y `cu1/marriage` con lectura/escritura igual que `cu1/controlunificado` (usuarios en `cu1/allow`). Ahora sincronizan entre dispositivos.
