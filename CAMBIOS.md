@@ -5,6 +5,15 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-05 · Marriage: álbum de fotos (demo)
+
+**Punto de restauración:** commit `caa6b62`.
+
+- Archivo nuevo `MARRIAGE.html`. Pestaña «Marriage» entre CLOT y CCIB y botón Marriage encima de CCIB en el panel izquierdo de FUTURE. Visible igual que CLOT (todos salvo portal EMPRESA).
+- Subir fotos (botón o arrastrar; se reducen a 1600 px JPEG), vista álbum a doble página con portada editable, cuadrícula (texto, ordenar, quitar), visor y presentación automática.
+- Datos en `cu1/marriage` (`fotos` + `img`); sin permiso en la nube guarda en el dispositivo (IndexedDB).
+- Quitar: botón/div `tab-marriage`, bloque MARRIAGE del final de INDEX.html, `'marriage'` en TG_MAP, `_map` y permiso, botón Marriage e `I.heart` en future/fx.js, y `MARRIAGE.html`.
+
 ## 2026-11-27 · CLOT: 10 pacientes de muestra
 
 - Se cargan solos la primera vez que CLOT abre sin pacientes (una sola vez). Pacientes ficticios con síntomas, diagnóstico, odontograma, tratamientos hechos y propuestos, presupuestos, pagos, citas (hoy y próximos días), un trabajo de laboratorio y uno en lista de espera.

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marriage · Álbum</title>
+<!-- MARRIAGE 2026-12-05 · álbum de fotos (demo). Datos en cu1/marriage (no toca cu1/controlunificado). Sin permiso en la nube → este dispositivo (IndexedDB). Archivo independiente. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4efe8;color:#2b2622;min-height:100vh}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:1px solid #e6ddd2;position:sticky;top:0;z-index:5}
+.top h1{margin:0;font:600 22px Georgia,"Times New Roman",serif;letter-spacing:.5px;flex:1;min-width:140px}
+.top h1 small{font:400 12px system-ui,sans-serif;color:#8a7f74;margin-left:8px}
+.btn{font:inherit;font-size:13px;padding:7px 12px;border:1px solid #cdbfae;background:#fff;color:#2b2622;border-radius:4px;cursor:pointer}
+.btn:hover{background:#f7f1ea}
+.btn.pri{background:#7a5c3e;border-color:#7a5c3e;color:#fff}
+.btn.on{background:#2b2622;border-color:#2b2622;color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.sync{font-size:11px;color:#8a7f74}
+.sync.err{color:#b4471f}
+main{padding:18px 14px 40px;max-width:1200px;margin:0 auto}
+/* álbum: doble página */
+.book{display:grid;grid-template-columns:1fr 1fr;background:#fffdf9;border-radius:6px;box-shadow:0 14px 40px rgba(60,40,20,.18),0 2px 6px rgba(60,40,20,.1);min-height:min(70vh,640px);position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:40px;margin-left:-20px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.08) 45%,rgba(0,0,0,.14) 50%,rgba(0,0,0,.08) 55%,transparent);pointer-events:none;z-index:2}
+.page{padding:28px 26px;display:grid;gap:18px;align-content:center;position:relative}
+.page.n1{grid-template-columns:1fr}
+.page.n2{grid-template-columns:1fr 1fr}
+.pnum{position:absolute;bottom:8px;font:italic 12px Georgia,serif;color:#a99b8c}
+.page:nth-child(1) .pnum{left:18px}.page:nth-child(2) .pnum{right:18px}
+.ph{background:#fff;padding:10px 10px 30px;box-shadow:0 3px 10px rgba(0,0,0,.15);cursor:zoom-in;position:relative;transition:transform .2s}
+.ph:hover{transform:rotate(0)!important;z-index:1}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee8df}
+.page.n1 .ph img{aspect-ratio:auto;max-height:52vh;object-fit:contain}
+.ph .cap{position:absolute;left:10px;right:10px;bottom:6px;font:italic 13px Georgia,serif;color:#5c5047;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#7a5c3e,#4e3a27);color:#f6ecdf;min-height:min(70vh,640px)}
+.cover h2{font:400 54px Georgia,serif;margin:0 0 6px;letter-spacing:2px}
+.cover p{margin:4px 0;opacity:.85;font:italic 16px Georgia,serif}
+.cover .orn{width:120px;height:1px;background:#e8d6bf;margin:16px 0;opacity:.6}
+.nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.nav span{font-size:13px;color:#8a7f74;min-width:110px;text-align:center}
+/* cuadrícula */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.grid .ph{padding:8px 8px 26px}
+.grid .tools{position:absolute;top:12px;right:12px;display:none;gap:4px}
+.grid .ph:hover .tools{display:flex}
+.tools button{font:12px system-ui;padding:3px 7px;border:0;border-radius:3px;background:rgba(255,255,255,.92);cursor:pointer}
+.empty{text-align:center;padding:60px 20px;color:#8a7f74}
+.empty b{display:block;font:400 28px Georgia,serif;color:#2b2622;margin-bottom:8px}
+.drop{outline:3px dashed #7a5c3e;outline-offset:-10px}
+/* visor */
+.lb{position:fixed;inset:0;background:rgba(20,14,10,.94);display:none;align-items:center;justify-content:center;z-index:20;flex-direction:column;gap:10px}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:80vh;box-shadow:0 10px 40px #000}
+.lb .cap{color:#eee;font:italic 16px Georgia,serif}
+.lb .bar{display:flex;gap:8px}
+.lb .btn{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.prog{font-size:12px;color:#7a5c3e}
+@media(max-width:720px){.book{grid-template-columns:1fr}.book:before{display:none}.page.n2{grid-template-columns:1fr}.cover h2{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Marriage<small id="cnt"></small></h1>
+  <span class="sync" id="sync">Conectando…</span>
+  <span class="prog" id="prog"></span>
+  <button class="btn on" id="vAlb" onclick="setView('alb')">Álbum</button>
+  <button class="btn" id="vGrid" onclick="setView('grid')">Cuadrícula</button>
+  <button class="btn" onclick="slide()">Presentación</button>
+  <button class="btn" onclick="editCover()">Portada</button>
+  <button class="btn pri" onclick="document.getElementById('fi').click()">+ Subir fotos</button>
+  <input type="file" id="fi" accept="image/*" multiple hidden onchange="addFiles(this.files);this.value=''">
+</div>
+<main id="main"></main>
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <div class="bar">
+    <button class="btn" onclick="lbGo(-1)">‹ Anterior</button>
+    <button class="btn" id="lbPlay" onclick="togglePlay()">▶ Reproducir</button>
+    <button class="btn" onclick="lbGo(1)">Siguiente ›</button>
+    <button class="btn" onclick="closeLb()">Cerrar</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let MODE='local',REF=null,META={},IMG={},COVER={t:'Nuestra boda',s:'',d:''},VIEW='alb',SPREAD=0,LB=-1,PLAY=null;
+function who(){try{const u=parent.buMarriageUser&&parent.buMarriageUser();return u?(u.nombre||u.email||u.id||''):''}catch(e){return ''}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function setSync(c,t){const e=$('sync');e.className='sync'+(c==='err'?' err':'');e.textContent=t}
+function list(){return Object.values(META).sort((a,b)=>(a.ord||a.ts)-(b.ord||b.ts))}
+
+/* ═══ almacenamiento: RTDB cu1/marriage · fallback IndexedDB ═══ */
+let IDB=null;
+function idb(){return IDB||(IDB=new Promise((ok,ko)=>{const r=indexedDB.open('bu_marriage',1);r.onupgradeneeded=()=>{r.result.createObjectStore('meta');r.result.createObjectStore('img');r.result.createObjectStore('cfg')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}))}
+function idbOp(st,mode,fn){return idb().then(db=>new Promise((ok,ko)=>{const t=db.transaction(st,mode),s=t.objectStore(st),r=fn(s);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ko(t.error)}))}
+function idbAll(st){return idb().then(db=>new Promise(ok=>{const o={},c=db.transaction(st).objectStore(st).openCursor();c.onsuccess=e=>{const k=e.target.result;if(k){o[k.key]=k.value;k.continue()}else ok(o)}}))}
+
+function saveMeta(m){META[m.id]=m;if(MODE==='fb')return REF.child('fotos/'+m.id).set({j:JSON.stringify(m)});return idbOp('meta','readwrite',s=>s.put(m,m.id))}
+function saveImg(id,d){IMG[id]=d;if(MODE==='fb')return REF.child('img/'+id).set({d:d});return idbOp('img','readwrite',s=>s.put(d,id))}
+function delFoto(id){delete META[id];delete IMG[id];if(MODE==='fb')return Promise.all([REF.child('fotos/'+id).remove(),REF.child('img/'+id).remove()]);return Promise.all([idbOp('meta','readwrite',s=>s.delete(id)),idbOp('img','readwrite',s=>s.delete(id))])}
+function saveCover(){if(MODE==='fb')return REF.child('cfg').set({j:JSON.stringify(COVER)});return idbOp('cfg','readwrite',s=>s.put(COVER,'cover'))}
+function getImg(id){if(IMG[id])return Promise.resolve(IMG[id]);if(MODE==='fb')return REF.child('img/'+id).once('value').then(s=>{const v=s.val();return IMG[id]=v&&v.d||''});return idbOp('img','readonly',s=>s.get(id)).then(d=>IMG[id]=d||'')}
+
+function boot(){let db=null;try{db=parent.buMarriageFb&&parent.buMarriageFb()}catch(e){}
+  if(!(db&&db.ref))return local('Modo local (sin sesión) · solo este dispositivo');
+  REF=db.ref('cu1/marriage');let first=true,failed=false;
+  const fail=()=>{if(failed)return;failed=true;local('Sin permiso en la nube · guardado solo en este dispositivo')};
+  REF.child('cfg').once('value').then(s=>{const v=s.val();if(v&&v.j)try{COVER=JSON.parse(v.j)}catch(e){}},()=>{});
+  REF.child('fotos').on('value',s=>{if(failed)return;const v=s.val()||{},o={};Object.keys(v).forEach(k=>{try{o[k]=JSON.parse(v[k].j)}catch(e){}});META=o;if(first){first=false;MODE='fb';setSync('ok','Sincronizado')}render()},fail)}
+function local(msg){MODE='local';setSync('err',msg);Promise.all([idbAll('meta'),idbOp('cfg','readonly',s=>s.get('cover'))]).then(([m,c])=>{META=m||{};if(c)COVER=c;render()}).catch(()=>render())}
+
+/* ═══ subir: redimensiona a 1600 px JPEG ═══ */
+function shrink(f){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=1600,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok({d:c.toDataURL('image/jpeg',.82),w:c.width,h:c.height})};im.onerror=ko;im.src=r.result};r.onerror=ko;r.readAsDataURL(f)})}
+async function addFiles(fs){fs=[...fs].filter(f=>f.type.startsWith('image/'));if(!fs.length)return;let n=0,base=Date.now();
+  for(const f of fs){$('prog').textContent='Subiendo '+(++n)+'/'+fs.length+'…';
+    try{const r=await shrink(f),id='f'+base.toString(36)+n;await saveImg(id,r.d);await saveMeta({id,ts:base+n,ord:base+n,cap:f.name.replace(/\.[^.]+$/,''),w:r.w,h:r.h,by:who()})}catch(e){console.warn(e)}}
+  $('prog').textContent='';SPREAD=1;render()}
+
+/* ═══ vistas ═══ */
+function spreads(){const L=list(),p=[];for(let i=0;i<L.length;){const n=(i/3|0)%2?1:2;p.push(L.slice(i,i+n));i+=n}const s=[];for(let i=0;i<p.length;i+=2)s.push([p[i],p[i+1]||[]]);return s}
+function phHtml(m,rot,tools){return `<div class="ph" style="transform:rotate(${rot}deg)" onclick="openLb('${m.id}')"><img data-id="${m.id}" alt=""><div class="cap">${esc(m.cap)}</div>${tools?`<div class="tools" onclick="event.stopPropagation()"><button onclick="ren('${m.id}')">Texto</button><button onclick="mv('${m.id}',-1)">‹</button><button onclick="mv('${m.id}',1)">›</button><button onclick="rm('${m.id}')">Quitar</button></div>`:''}</div>`}
+function render(){const L=list();$('cnt').textContent=L.length?L.length+' fotos':'';$('vAlb').classList.toggle('on',VIEW==='alb');$('vGrid').classList.toggle('on',VIEW==='grid');const M=$('main');
+  if(!L.length){M.innerHTML=`<div class="book"><div class="cover"><h2>${esc(COVER.t)}</h2><div class="orn"></div><p>${esc(COVER.s)}</p><p>${esc(COVER.d)}</p></div></div><div class="empty"><b>Álbum vacío</b>Pulsa «+ Subir fotos» o arrastra imágenes aquí.</div>`;return}
+  if(VIEW==='grid'){M.innerHTML='<div class="grid">'+L.map(m=>phHtml(m,0,1)).join('')+'</div>'}
+  else{const S=spreads(),tot=S.length+1;SPREAD=Math.min(SPREAD,tot-1);let h;
+    if(SPREAD===0)h=`<div class="book"><div class="cover"><h2>${esc(COVER.t)}</h2><div class="orn"></div><p>${esc(COVER.s)}</p><p>${esc(COVER.d)}</p><p style="margin-top:22px;font-size:13px">${L.length} fotos</p></div></div>`;
+    else{const sp=S[SPREAD-1],r=i=>[-2,1.5,-1,2,-1.5][i%5];let k=0;h='<div class="book">'+sp.map((pg,pi)=>`<div class="page n${Math.max(1,pg.length)}">${pg.map(m=>phHtml(m,r(k++),0)).join('')}<span class="pnum">${(SPREAD-1)*2+pi+1}</span></div>`).join('')+'</div>'}
+    M.innerHTML=h+`<div class="nav"><button class="btn" ${SPREAD?'':'disabled'} onclick="go(-1)">‹ Anterior</button><span>${SPREAD?'Páginas '+((SPREAD-1)*2+1)+'–'+(SPREAD*2):'Portada'}</span><button class="btn" ${SPREAD<tot-1?'':'disabled'} onclick="go(1)">Siguiente ›</button></div>`}
+  M.querySelectorAll('img[data-id]').forEach(im=>getImg(im.dataset.id).then(d=>{if(d)im.src=d}))}
+function setView(v){VIEW=v;render()}
+function go(d){SPREAD+=d;render()}
+function ren(id){const m=META[id],t=prompt('Texto de la foto',m.cap||'');if(t===null)return;m.cap=t.trim();saveMeta(m);render()}
+function mv(id,d){const L=list(),i=L.findIndex(x=>x.id===id),j=i+d;if(j<0||j>=L.length)return;const a=L[i],b=L[j],t=a.ord||a.ts;a.ord=b.ord||b.ts;b.ord=t;saveMeta(a);saveMeta(b);render()}
+function rm(id){if(!confirm('¿Quitar esta foto del álbum?'))return;delFoto(id).then(render);render()}
+function editCover(){const t=prompt('Título',COVER.t);if(t===null)return;const s=prompt('Nombres (ej. Ana & Luis)',COVER.s);if(s===null)return;const d=prompt('Fecha / lugar',COVER.d);if(d===null)return;COVER={t:t.trim(),s:s.trim(),d:d.trim()};saveCover();SPREAD=0;render()}
+
+/* ═══ visor y presentación ═══ */
+function openLb(id){LB=list().findIndex(m=>m.id===id);showLb();$('lb').classList.add('on')}
+function showLb(){const L=list(),m=L[LB];if(!m)return;$('lbCap').textContent=m.cap||'';$('lbImg').src='';getImg(m.id).then(d=>$('lbImg').src=d)}
+function lbGo(d){const n=list().length;LB=(LB+d+n)%n;showLb()}
+function closeLb(){$('lb').classList.remove('on');if(PLAY){clearInterval(PLAY);PLAY=null;$('lbPlay').textContent='▶ Reproducir'}}
+function togglePlay(){if(PLAY){clearInterval(PLAY);PLAY=null;$('lbPlay').textContent='▶ Reproducir'}else{PLAY=setInterval(()=>lbGo(1),3500);$('lbPlay').textContent='❚❚ Pausa'}}
+function slide(){const L=list();if(!L.length)return;openLb(L[0].id);if(!PLAY)togglePlay()}
+document.addEventListener('keydown',e=>{if($('lb').classList.contains('on')){if(e.key==='ArrowRight')lbGo(1);else if(e.key==='ArrowLeft')lbGo(-1);else if(e.key==='Escape')closeLb()}else if(VIEW==='alb'){if(e.key==='ArrowRight'&&SPREAD<spreads().length)go(1);else if(e.key==='ArrowLeft'&&SPREAD>0)go(-1)}});
+['dragover','dragenter'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();$('main').classList.add('drop')}));
+['dragleave','drop'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();$('main').classList.remove('drop')}));
+document.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+boot();
+</script>
+</body>
+</html>

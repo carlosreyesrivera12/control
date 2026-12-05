@@ -8,3 +8,4 @@
 - CCIB: confirmar con la gestoría el salario del convenio (€/h), plus nocturno, AT/EP del CNAE e IRPF; hoy valores orientativos.
 - CLOT: añadir regla RTDB `cu1/clot` (igual que `cu1/controlunificado`); sin ella cada dispositivo guarda solo lo suyo y odontóloga y recepción no se ven.
 - CLOT: poner los precios reales de la clínica (Ajustes → Tratamientos; hoy son de ejemplo) y revisar los textos de consentimiento con su asesor.
+- Marriage: añadir regla RTDB `cu1/marriage` (igual que `cu1/controlunificado`); sin ella cada dispositivo guarda sus fotos solo en local.

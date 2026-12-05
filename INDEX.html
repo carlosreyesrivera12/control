@@ -1179,6 +1179,8 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
   <button class="btn-tab tg-orig" data-tab="empresas" style="display:none" onclick="goTab('empresas',this)" draggable="true" ondragstart="tabDragStart(event)" ondragover="tabDragOver(event)" ondragleave="tabDragLeave(event)" ondrop="tabDrop(event)" ondragend="tabDragEnd(event)"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="1"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="17"/><line x1="9" y1="14.5" x2="15" y2="14.5"/></svg>Empresas</button>
   <!-- CLOT 2026-11-27 · consultorio odontológico (CLOT.html en iframe). Visible para todos los usuarios salvo el portal EMPRESA. Quitar: este botón, el div tab-clot, el bloque CLOT del final, 'clot' en TG_MAP/_map y CLOT.html -->
   <button class="btn-tab tg-orig" data-tab="clot" style="display:none" onclick="goTab('clot',this)" draggable="true" ondragstart="tabDragStart(event)" ondragover="tabDragOver(event)" ondragleave="tabDragLeave(event)" ondrop="tabDrop(event)" ondragend="tabDragEnd(event)"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 3 6.5 1.5 0 1.7-3 2.2-5 .3-1.2 1-1.5 1.8-1.5s1.5.3 1.8 1.5c.5 2 .7 5 2.2 5 2 0 2.5-3.5 3-6.5.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>CLOT</button>
+  <!-- MARRIAGE 2026-12-05 · álbum de fotos (MARRIAGE.html en iframe). Visible igual que CLOT. Quitar: este botón, el div tab-marriage, el bloque MARRIAGE del final, 'marriage' en TG_MAP/_map/permiso y MARRIAGE.html -->
+  <button class="btn-tab tg-orig" data-tab="marriage" style="display:none" onclick="goTab('marriage',this)" draggable="true" ondragstart="tabDragStart(event)" ondragover="tabDragOver(event)" ondragleave="tabDragLeave(event)" ondrop="tabDrop(event)" ondragend="tabDragEnd(event)"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Marriage</button>
   <!-- CCIB 2026-10-31 · pedidos de personal por zonas (CCIB.html en iframe). Quitar: este botón, el div tab-ccib, el bloque CCIB del final, 'ccib' en TG_MAP/defT y CCIB.html + carpeta ccib/ -->
   <button class="btn-tab tg-orig" data-tab="ccib" style="display:none" onclick="goTab('ccib',this)" draggable="true" ondragstart="tabDragStart(event)" ondragover="tabDragOver(event)" ondragleave="tabDragLeave(event)" ondrop="tabDrop(event)" ondragend="tabDragEnd(event)"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>CCIB</button>
   <!-- SEP2 -->
@@ -1708,6 +1710,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
   <div id="tab-mensajes"    style="display:none"></div>
   <div id="tab-usuarios"    style="display:none"></div>
   <div id="tab-empresas"    style="display:none"></div>
+  <div id="tab-marriage" style="display:none"><iframe id="buMarriageTabFr" title="Marriage" style="width:100%;height:calc(100vh - 130px);min-height:520px;border:0;background:#f4efe8"></iframe></div>
   <div id="tab-clot"        style="display:none"><iframe id="buClotTabFr" title="CLOT" style="width:100%;height:calc(100vh - 130px);min-height:520px;border:0;background:#f5f7f9"></iframe></div>
   <div id="tab-ccib"        style="display:none"><iframe id="buCcibTabFr" title="CCIB" style="width:100%;height:calc(100vh - 130px);min-height:520px;border:0;background:#f6f7f9"></iframe></div>
 </div></div>
@@ -3832,7 +3835,7 @@ function loginSuccess(u){
   document.querySelectorAll('#mainTabs .btn-tab').forEach(b=>{
     if(b.dataset.tab){
       b.style.display='';  // limpiar cualquier inline previo
-      const _perm=b.dataset.tab==='btnstats'?_verDatos:(b.dataset.tab==='clot'?(u.rol!=='empresa'):(b.dataset.tab==='ccib'?(_verDatos||allowed.includes('ccib')):allowed.includes(b.dataset.tab)));
+      const _perm=b.dataset.tab==='btnstats'?_verDatos:((b.dataset.tab==='clot'||b.dataset.tab==='marriage')?(u.rol!=='empresa'):(b.dataset.tab==='ccib'?(_verDatos||allowed.includes('ccib')):allowed.includes(b.dataset.tab)));
       b.setAttribute('data-perm-hidden',_perm?'0':'1');
     }
   });
@@ -3920,7 +3923,7 @@ function goTab(tab,btn){curTab=tab;try{localStorage.setItem(SK+'_tab',tab);}catc
   // El contenido pesado del tab (canvas de impresión, dashboards) se renderiza
   // en el siguiente frame → la pantalla aparece de arriba hacia abajo, sin lag.
   renderHdr();
-  var _map={dash:renderDash,ingresos:renderIngresos,ingresos2:renderIngresos2,flota:renderFlota,conductores:renderConductores,agenda:renderAgenda,analytics:renderAnalytics,vehiculos:renderVehiculos,auditoria:renderAuditoria,papelera:renderPapelera,impresion:renderImpresion,recintos:renderRecintos,eventos:renderEventosTab,mensajes:renderMensajesTab,usuarios:function(){renderUsuarios();setTimeout(function(){if(window._OCR&&typeof window._OCR.renderStats==='function')window._OCR.renderStats();},200);},empresas:function(){if(typeof renderEmpresasTab==='function')renderEmpresasTab();},ccib:function(){var f=document.getElementById('buCcibTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CCIB.html?v=16');},clot:function(){var f=document.getElementById('buClotTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CLOT.html?v=2');}};
+  var _map={dash:renderDash,ingresos:renderIngresos,ingresos2:renderIngresos2,flota:renderFlota,conductores:renderConductores,agenda:renderAgenda,analytics:renderAnalytics,vehiculos:renderVehiculos,auditoria:renderAuditoria,papelera:renderPapelera,impresion:renderImpresion,recintos:renderRecintos,eventos:renderEventosTab,mensajes:renderMensajesTab,usuarios:function(){renderUsuarios();setTimeout(function(){if(window._OCR&&typeof window._OCR.renderStats==='function')window._OCR.renderStats();},200);},empresas:function(){if(typeof renderEmpresasTab==='function')renderEmpresasTab();},ccib:function(){var f=document.getElementById('buCcibTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CCIB.html?v=16');},clot:function(){var f=document.getElementById('buClotTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CLOT.html?v=2');},marriage:function(){var f=document.getElementById('buMarriageTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','MARRIAGE.html?v=1');}};
   var _renderTab=_map[tab]||function(){};
   // Tabs ligeros: render inmediato. Tabs pesados (impresión): diferir un frame
   // para que header + barras se dibujen ya, sin esperar al canvas.
@@ -14497,7 +14500,7 @@ document.addEventListener('click',function(e){
 // ═══════════════════════════════════════════════════════
 const TG_MAP={
   op:['ingresos','ingresos2','agenda','mensajes'],
-  per:['conductores','flota','empresas','clot','ccib'],
+  per:['conductores','flota','empresas','clot','marriage','ccib'],
   cfg:['recintos','eventos','impresion','usuarios','auditoria','papelera'],
   dat:['dash','analytics','vehiculos','btnstats']
 };
@@ -15806,6 +15809,22 @@ function buCloseClot(){document.getElementById('buClotOv').style.display='none';
 window.buOpenClot=buOpenClot;window.buCloseClot=buCloseClot;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=document.getElementById('buClotOv');if(o&&o.style.display==='flex')buCloseClot()}});
 </script>
+<!-- MARRIAGE 2026-12-05 · álbum de fotos. Datos en cu1/marriage (no toca cu1/controlunificado). Pestaña "Marriage" (encima de CCIB) + panel a pantalla completa para FUTURE. Quitar: borrar este bloque, el botón/div tab-marriage, 'marriage' en TG_MAP/_map/permiso, MARRIAGE.html y el botón Marriage de future/fx.js -->
+<div id="buMarriageOv" style="display:none;position:fixed;inset:0;z-index:99991;background:#f4efe8;flex-direction:column">
+  <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top));background:#0f2233;color:#fff;font:700 13px system-ui,sans-serif;letter-spacing:.4px">
+    <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">MARRIAGE · ÁLBUM DE FOTOS</span>
+    <button type="button" onclick="buCloseMarriage()" style="min-height:36px;padding:0 14px;border-radius:8px;border:0;background:#ffb703;color:#1b1203;font-weight:800;cursor:pointer">✕ Cerrar</button>
+  </div>
+  <iframe id="buMarriageFr" title="Marriage" style="flex:1;width:100%;border:0;background:#f4efe8"></iframe>
+</div>
+<script>
+window.buMarriageFb=function(){try{return fbDb}catch(e){return null}};
+window.buMarriageUser=function(){try{return CU}catch(e){return null}};
+function buOpenMarriage(){var o=document.getElementById('buMarriageOv'),f=document.getElementById('buMarriageFr');if(!f.getAttribute('src'))f.setAttribute('src','MARRIAGE.html?v=1');o.style.display='flex';document.body.style.overflow='hidden'}
+function buCloseMarriage(){document.getElementById('buMarriageOv').style.display='none';document.body.style.overflow=''}
+window.buOpenMarriage=buOpenMarriage;window.buCloseMarriage=buCloseMarriage;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=document.getElementById('buMarriageOv');if(o&&o.style.display==='flex')buCloseMarriage()}});
+</script>
 <!-- CCIB 2026-10-31 · pedidos de personal por zonas del CCIB. Datos en cu1/ccib (no toca cu1/controlunificado). Pestaña "CCIB" (grupo Logística) + panel a pantalla completa para FUTURE. Quitar: borrar este bloque, el botón/div tab-ccib, 'ccib' en TG_MAP/defT, CCIB.html, carpeta ccib/ y el botón CCIB de future/fx.js -->
 <div id="buCcibOv" style="display:none;position:fixed;inset:0;z-index:99991;background:#f6f7f9;flex-direction:column">
   <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top));background:#0f2233;color:#fff;font:700 13px system-ui,sans-serif;letter-spacing:.4px">
@@ -15824,7 +15843,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=docum
 </script>
 <!-- FUTURE 2026-10-17 · interfaz nueva en la pestaña FUTURE (solo SA). No toca datos ni funciones. Quitar: borrar estas líneas FUTURE y la carpeta future/ -->
 <link rel="stylesheet" href="future/fx.css?v=13">
-<script src="future/fx.js?v=15"></script>
+<script src="future/fx.js?v=16"></script>
 <script src="future/fx-ops.js?v=13"></script>
 <script src="future/fx-log.js?v=13"></script>
 <script src="future/fx-cfg.js?v=14"></script>
