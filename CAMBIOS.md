@@ -5,6 +5,11 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-05 · Reglas RTDB para MIBA, CCIB, CLOT y Marriage
+
+- Nodos `cu1/miba`, `cu1/ccib`, `cu1/clot` y `cu1/marriage` con lectura/escritura igual que `cu1/controlunificado` (usuarios en `cu1/allow`). Ahora sincronizan entre dispositivos.
+- Restaurar: subir `backups/rtdb-rules-2026-12-05-antes.json` en Firebase → Realtime Database → Reglas.
+
 ## 2026-12-05 · Marriage: álbum de fotos (demo)
 
 **Punto de restauración:** commit `caa6b62`.
