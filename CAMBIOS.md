@@ -5,6 +5,16 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-05 · Marriage: álbum automático, papelera y botones claros
+
+**Punto de restauración:** commit `3dddab3`.
+
+- Subida masiva (100+ fotos) con barra de progreso; lee la fecha real de la foto (EXIF) y guarda miniatura (`cu1/marriage/th`).
+- «Crear álbum automático» (como Auto-Fill de Shutterfly/Mixbook): orden por fecha / al azar / como se subieron; estilo Clásico / Romántico / Moderno / Mezcla; pocas, normal o muchas fotos por hoja; añadir al final o rehacer todo.
+- Barra de herramientas fija debajo del libro, con icono + texto: Ver en grande, Escribir debajo, Marco, Más grande, Más pequeña, Girar, Enderezar, Poner detrás, Sacar de la hoja, Listo. «Cambiar diseño» de las hojas visibles.
+- Eliminar ya no está junto a la foto: solo en el visor («A la papelera»), con confirmación. Papelera con «Recuperar» (borrado suave `del`). Botón «Deshacer» global (30 pasos, también Ctrl/Cmd+Z).
+- Arrastrar una foto de «Tus fotos» encima de otra la cambia. Ayuda paso a paso.
+
 ## 2026-12-05 · Marriage: álbum tipo libro
 
 **Punto de restauración:** commit `93623a1`.
