@@ -5,6 +5,14 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-08 · Marriage: botón «Página web» con el diseño de lapenestinsamuse.fr
+
+**Punto de restauración:** commit `a774129`.
+
+- Botón «Página web» en el panel: muestra el álbum como la web de Alain (Divi): cabecera de 142 px con foto de fondo, recuadro blanco de logo 197×86 (título, nombres en letra manuscrita roja #e02b20, fecha), menú blanco Open Sans 12/600; dos columnas al 80 % (máx. 1080) con carrusel de 440 px, flechas fuera y puntos, texto #666 14 px justificado y botón contorno #edb059 de 20 px; galería; pie negro en 3 columnas con iconos rojos y redes; fila de enlaces inferior.
+- Medidas tomadas de los estilos calculados de la página real. Textos editables («Editar textos»), guardados en `cu1/marriage/cfg` (`web`).
+- No se copia el código WordPress/Divi ni el logo, las fotos o los datos de contacto de La Pénestin s'amuse.
+
 ## 2026-12-05 · Marriage: panel izquierdo y álbum más grande
 
 **Punto de restauración:** commit `6ec0450`.
