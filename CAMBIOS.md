@@ -5,6 +5,13 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-08 · Marriage web: nuevo diseño propuesto por Meta AI
+
+**Punto de restauración:** commit `73e03e7`.
+
+- Se pidió a Meta AI (meta.ai, cuenta de CR) un CSS mejorado sección por sección manteniendo la identidad de lapenestinsamuse.fr y letra grande; se aplicó tal cual (bloque «diseño propuesto por Meta AI»), más 5 ajustes propios: saltos de línea del texto, pies de foto vacíos ocultos, menú que no tapa los títulos al saltar a una sección, iconos SVG con color correcto, base estructural del panel.
+- Cabecera blanca fija con logo en tres niveles, carrusel con esquinas redondeadas y flechas redondas, título manuscrito «Nuestro gran día», galería en tarjetas sobre fondo crema, pie negro con filetes dorados, botones redondos.
+
 ## 2026-12-08 · Marriage: arreglo ventanas redondas en estilos con botones píldora
 
 - Con «Rosa boda», «Blanco nítido» o «Medianoche» la ventana «Crear álbum automático» y sus opciones salían como círculos (heredaban el radio 999 px de los botones). Ahora las ventanas y opciones tienen un radio máximo de 18 px y 14 px.
