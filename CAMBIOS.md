@@ -5,6 +5,10 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-08 · Marriage web: cabecera sin fotos de personas
+
+- La cabecera ya no usa una foto del álbum (salían caras y cuerpos cortados). Ahora es un fondo dibujado como el de lapenestinsamuse.fr: mejillones grises sobre negro con dos rojos de lunares rosas (SVG, sin la foto original).
+
 ## 2026-12-08 · Marriage: arreglos de la página web y fotos más grandes
 
 **Punto de restauración:** commit `0ef5e11`.
