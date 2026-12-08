@@ -1024,7 +1024,7 @@ const WOLD={n1:'Inicio',n2:'La galería',n3:'Nuestra historia',n4:'Contacto',btn
 const WCATS=['cer','fete','fam','det'],WSTG=[2,2,1,2,1,2];
 let WI=0,WT=null,WEDIT=false,WV='home',WF='all',WL=[],WLI=0,WLP=null,WIO=null,WTILT=null;
 function wv(k){const W=COVER.web||{};if(k==='s')return COVER.s||'';if(k==='d')return COVER.d||'';
-  if(W[k]!=null&&W[k]!==WOLD[k]&&!(k==='intro'&&/^Bienvenidos/.test(W[k])))return W[k];
+  if(W[k]!=null&&String(W[k]).toLowerCase()!==String(WOLD[k]||'').toLowerCase()&&!(k==='intro'&&/^Bienvenidos/.test(W[k])))return W[k];
   if(k==='legal2')return ['Album de mariage',COVER.s,COVER.d].filter(Boolean).join(' — ');return WDEF[k]||''}
 function wPick(slot,def){const L=lbList(),pk=(COVER.web||{}).pk||{},id=pk[slot];if(id&&META[id]&&!META[id].del)return id;return L.length?L[((def%L.length)+L.length)%L.length].id:''}
 function wCatOf(m,i,n){if(m.wcat&&WCATS.includes(m.wcat))return m.wcat;const f=i/Math.max(n,1);return f<18/67?'cer':f<38/67?'fete':f<56/67?'fam':'det'}
