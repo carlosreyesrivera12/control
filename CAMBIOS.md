@@ -551,3 +551,10 @@ Todo el cambio está en un único bloque `<style id="ui-2026-10-11">` + un `<scr
 - **Puertas no utilizables:** 1.5, 2.1, 2.2, 3.9 y 3.11. Se ven en gris y no se pueden reservar ni asignar. Se cambia en *Configurar plano* → puerta → «No utilizable».
 - Rambla C (2-3): no hay salida por abajo (prohibido junto a 2.19). Recorrido: entra por Gate 1 → baja por C hasta 2.19 → vuelve a subir hasta 2.1 → izquierda → baja por B hasta 1.4 → vial sur → sale por Gate 4.
 - Rambla C: 3 salidas posibles: vuelta por 2.1 → B → Gate 4; subir a 3.2 → derecha → Gate 2; seguir hasta 7.1 → derecha → Alumini → Gate 4. Se elige por rambla (por defecto) o por vehículo en su ficha.
+
+## 2026-12-08 — Marriage v14: página web completa en francés (diseño Meta AI)
+- Web del álbum rehecha según la especificación página por página de Meta AI: 4 vistas sin recargar (Accueil, La galerie, Notre histoire, Contact), cabecera y pie comunes, todo en francés, letra ≥18 px.
+- Galería con filtros por capítulo (reparto automático por orden; se cambia en «Modifier les textes»), mosaico sin recorte y visor propio («Photo X sur N»).
+- Efectos 3D sutiles: carrusel con giro, inclinación de tarjetas, entrada de secciones; se desactivan con «reducir movimiento».
+- Formulario de contacto guarda mensajes en cu1/marriage/msgs (visibles en modo edición).
+- Punto de restauración: commit anterior b29d083.
