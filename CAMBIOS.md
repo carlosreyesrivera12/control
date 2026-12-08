@@ -558,3 +558,4 @@ Todo el cambio está en un único bloque `<style id="ui-2026-10-11">` + un `<scr
 - Efectos 3D sutiles: carrusel con giro, inclinación de tarjetas, entrada de secciones; se desactivan con «reducir movimiento».
 - Formulario de contacto guarda mensajes en cu1/marriage/msgs (visibles en modo edición).
 - Punto de restauración: commit anterior b29d083.
+- v16: carrusel de Accueil alineado arriba con el texto (fijo al bajar), línea de tiempo de Notre histoire centrada con la foto principal, foto de Contact sin desbordar. Restauración: 0c1ac00.

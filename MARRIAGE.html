@@ -337,7 +337,8 @@ body{overflow:hidden}
 #web .w-quote .q::before{content:"";display:block;width:46px;height:3px;background:var(--gold);margin:0 auto 26px;border-radius:999px}
 /* ACCUEIL */
 #web .w-hero{padding:72px 0 84px}
-#web .w-cols{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center}
+#web .w-cols{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:start}
+#web .w-cols>div:first-child{position:sticky;top:170px}
 #web .w-car{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#f2f2f2;box-shadow:0 22px 50px rgba(0,0,0,.14);border:1px solid #f0e6d6;perspective:1200px}
 #web .w-car .slide{position:absolute;inset:0;opacity:0;transform:translateZ(-50px) rotateY(9deg) scale(.985);transition:opacity .65s ease,transform .65s ease;display:flex;align-items:center;justify-content:center;color:#999}
 #web .w-car .slide.on{opacity:1;transform:none;z-index:1}
@@ -389,10 +390,10 @@ body{overflow:hidden}
 #web .w-big img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;box-shadow:0 22px 50px rgba(0,0,0,.14);display:block;background:#eee;transition:transform .35s,box-shadow .35s}
 #web .w-big:hover img{transform:translateZ(6px) translateY(-3px);box-shadow:0 28px 56px rgba(0,0,0,.18)}
 #web .w-big figcaption{font-size:18px;color:#666;margin-top:16px;text-align:center}
-#web .w-tl{position:relative;max-width:880px;margin:0 auto;padding:16px 32px 0 64px}
-#web .w-tl::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:3px;background:var(--gold);border-radius:3px;opacity:.85}
+#web .w-tl{position:relative;max-width:860px;margin:0 auto;padding:16px 32px 0}
+#web .w-tl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);border-radius:3px;opacity:.85}
 #web .w-st{position:relative;margin-bottom:56px;padding:32px;background:#fff;border:1px solid var(--cline);border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
-#web .w-st::before{content:"";position:absolute;left:-26px;top:44px;width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#web .w-st::before{content:"";position:absolute;left:-43px;top:44px;width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 #web .w-st .k{font-size:18px;font-weight:700;color:var(--gold-d);letter-spacing:.04em}
 #web .w-st h3{font-family:'Caveat',cursive;font-size:40px;line-height:1.05;font-weight:700;color:var(--ink);margin:6px 0 10px}
 #web .w-st p{font-size:19px;line-height:1.8;margin:0 0 20px;white-space:pre-wrap}
@@ -420,7 +421,7 @@ body{overflow:hidden}
 #web .w-ci b{display:block;font-size:18px;color:#fff}
 #web .w-ci div div{font-size:19px;color:#ccc;word-break:break-word}
 #web .w-cph{margin:28px 0 0}
-#web .w-cph img{width:100%;height:420px;object-fit:cover;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.14);display:block;background:#eee}
+#web .w-cph img{transform:none!important;width:100%;height:420px;object-fit:cover;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.14);display:block;background:#eee}
 #web .w-cph figcaption{font-size:18px;color:#666;text-align:center;margin-top:14px}
 #web .w-priv{max-width:1016px;margin:0 auto 32px;background:var(--cream);border-radius:14px;padding:24px;text-align:center;font-size:18px}
 #web .w-ret{text-align:center;padding:0 0 72px}
@@ -470,6 +471,7 @@ body{overflow:hidden}
 #web .w-arr{transform:translateY(-50%)!important}}
 @media (max-width:1020px){
 #web .w-cols{grid-template-columns:1fr;gap:44px}
+#web .w-cols>div:first-child{position:static}
 #web .w-mas{columns:3;column-gap:18px}
 #web .w-foot .w-row{gap:40px}
 #web .w-head .w-row{gap:20px}
@@ -502,10 +504,10 @@ body{overflow:hidden}
 #web .w-mas figure{margin-bottom:14px}
 #web .w-hhero{padding:48px 20px 36px}
 #web .w-big img{aspect-ratio:4/3;border-radius:16px}
-#web .w-tl{padding:8px 20px 0 40px}
-#web .w-tl::before{left:24px}
+#web .w-tl{padding:8px 20px 0 44px}
+#web .w-tl::before{left:20px}
 #web .w-st{padding:24px}
-#web .w-st::before{left:-24px}
+#web .w-st::before{left:-35px}
 #web .w-sp.two{grid-template-columns:1fr}
 #web .w-cgrid{padding:0 20px 48px}
 #web .w-form{padding:24px}

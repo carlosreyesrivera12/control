@@ -4,3 +4,4 @@
 - 2026-10-31 · CCIB: ajuste a 0 personas se ignoraba (comprobación «truthy») → comparar con `!= null`.
 - 2026-10-31 · CCIB: horario por defecto de desmontaje nocturno inventado → por defecto de día; los horarios los fija CR.
 - Marriage: ventanas/opciones redondas en temas con --br:999px → limitar radios con min(var(--br),10px) en .card y .opt.
+- Marriage web: probar siempre a 1830 px (pantalla de CR) además de 1280/1024/390 antes de entregar.
