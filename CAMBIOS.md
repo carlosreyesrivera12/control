@@ -5,6 +5,10 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-08 · Marriage web: sin imagen en cabecera y letra grande
+
+- Cabecera negra lisa, sin imagen. Letra más grande en toda la página web (texto 19 px, menú 18, botón 24, títulos 38, pie 18, logo 260×114) para lectura cómoda.
+
 ## 2026-12-08 · Marriage web: cabecera sin fotos de personas
 
 - La cabecera ya no usa una foto del álbum (salían caras y cuerpos cortados). Ahora es un fondo dibujado como el de lapenestinsamuse.fr: mejillones grises sobre negro con dos rojos de lunares rosas (SVG, sin la foto original).

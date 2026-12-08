@@ -3923,7 +3923,7 @@ function goTab(tab,btn){curTab=tab;try{localStorage.setItem(SK+'_tab',tab);}catc
   // El contenido pesado del tab (canvas de impresión, dashboards) se renderiza
   // en el siguiente frame → la pantalla aparece de arriba hacia abajo, sin lag.
   renderHdr();
-  var _map={dash:renderDash,ingresos:renderIngresos,ingresos2:renderIngresos2,flota:renderFlota,conductores:renderConductores,agenda:renderAgenda,analytics:renderAnalytics,vehiculos:renderVehiculos,auditoria:renderAuditoria,papelera:renderPapelera,impresion:renderImpresion,recintos:renderRecintos,eventos:renderEventosTab,mensajes:renderMensajesTab,usuarios:function(){renderUsuarios();setTimeout(function(){if(window._OCR&&typeof window._OCR.renderStats==='function')window._OCR.renderStats();},200);},empresas:function(){if(typeof renderEmpresasTab==='function')renderEmpresasTab();},ccib:function(){var f=document.getElementById('buCcibTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CCIB.html?v=16');},clot:function(){var f=document.getElementById('buClotTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CLOT.html?v=2');},marriage:function(){var f=document.getElementById('buMarriageTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','MARRIAGE.html?v=10');}};
+  var _map={dash:renderDash,ingresos:renderIngresos,ingresos2:renderIngresos2,flota:renderFlota,conductores:renderConductores,agenda:renderAgenda,analytics:renderAnalytics,vehiculos:renderVehiculos,auditoria:renderAuditoria,papelera:renderPapelera,impresion:renderImpresion,recintos:renderRecintos,eventos:renderEventosTab,mensajes:renderMensajesTab,usuarios:function(){renderUsuarios();setTimeout(function(){if(window._OCR&&typeof window._OCR.renderStats==='function')window._OCR.renderStats();},200);},empresas:function(){if(typeof renderEmpresasTab==='function')renderEmpresasTab();},ccib:function(){var f=document.getElementById('buCcibTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CCIB.html?v=16');},clot:function(){var f=document.getElementById('buClotTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CLOT.html?v=2');},marriage:function(){var f=document.getElementById('buMarriageTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','MARRIAGE.html?v=11');}};
   var _renderTab=_map[tab]||function(){};
   // Tabs ligeros: render inmediato. Tabs pesados (impresión): diferir un frame
   // para que header + barras se dibujen ya, sin esperar al canvas.
@@ -15820,7 +15820,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=docum
 <script>
 window.buMarriageFb=function(){try{return fbDb}catch(e){return null}};
 window.buMarriageUser=function(){try{return CU}catch(e){return null}};
-function buOpenMarriage(){var o=document.getElementById('buMarriageOv'),f=document.getElementById('buMarriageFr');if(!f.getAttribute('src'))f.setAttribute('src','MARRIAGE.html?v=10');o.style.display='flex';document.body.style.overflow='hidden'}
+function buOpenMarriage(){var o=document.getElementById('buMarriageOv'),f=document.getElementById('buMarriageFr');if(!f.getAttribute('src'))f.setAttribute('src','MARRIAGE.html?v=11');o.style.display='flex';document.body.style.overflow='hidden'}
 function buCloseMarriage(){document.getElementById('buMarriageOv').style.display='none';document.body.style.overflow=''}
 window.buOpenMarriage=buOpenMarriage;window.buCloseMarriage=buCloseMarriage;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=document.getElementById('buMarriageOv');if(o&&o.style.display==='flex')buCloseMarriage()}});
