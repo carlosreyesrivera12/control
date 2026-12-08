@@ -5,6 +5,13 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-08 · Marriage: arreglos de la página web y fotos más grandes
+
+**Punto de restauración:** commit `0ef5e11`.
+
+- Página web: un solo juego de botones abajo a la derecha («Editar textos», «← Volver al álbum») en vez de botones encima de la cabecera; carrusel 4:3 que llena el recuadro (antes la foto apaisada flotaba en un hueco de 440 px y los puntos quedaban lejos); foto de cabecera centrada más arriba; galería con separación menor.
+- Álbum: el estilo Romántico coloca las fotos más grandes (menos hueco en la hoja).
+
 ## 2026-12-08 · Marriage: botón «Página web» con el diseño de lapenestinsamuse.fr
 
 **Punto de restauración:** commit `a774129`.
