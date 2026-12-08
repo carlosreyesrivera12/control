@@ -164,9 +164,9 @@ svg.i{stroke-width:var(--iw)}svg.i rect,svg.i circle{fill:var(--ifill)}
 .tool.ok,.tool.ok:hover{background:var(--acc);color:var(--onacc)}
 .tools .sep{background:var(--bl)}
 .tray{background:var(--trbg)}.tray .th{color:var(--trmut)}.tray .th b{color:var(--trink)}.tray .th .btn{color:var(--trink);border-color:var(--trline);background:transparent;box-shadow:none}
-.card{background:var(--cardbg);color:var(--ink);border-radius:calc(var(--br) + 8px)}
+.card{background:var(--cardbg);color:var(--ink);border-radius:calc(min(var(--br),10px) + 8px)}
 .card .sub,.opt small{color:var(--mut)}
-.opt{background:var(--optbg);border-color:var(--bl);color:var(--ink);border-radius:calc(var(--br) + 4px)}.opt.on{border-color:var(--acc);background:var(--optbg)}
+.opt{background:var(--optbg);border-color:var(--bl);color:var(--ink);border-radius:calc(min(var(--br),10px) + 4px)}.opt.on{border-color:var(--acc);background:var(--optbg)}
 .bin div{background:var(--optbg)}
 .page.cover{background-color:var(--cov1);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 5px),radial-gradient(ellipse at 40% 30%,var(--cov2),var(--cov1));color:var(--covink)}
 .cover .frame{border-color:var(--covink);opacity:.45}

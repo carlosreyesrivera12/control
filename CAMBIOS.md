@@ -5,6 +5,10 @@ Para volver atrás, ver `RESTAURAR.md`.
 
 ---
 
+## 2026-12-08 · Marriage: arreglo ventanas redondas en estilos con botones píldora
+
+- Con «Rosa boda», «Blanco nítido» o «Medianoche» la ventana «Crear álbum automático» y sus opciones salían como círculos (heredaban el radio 999 px de los botones). Ahora las ventanas y opciones tienen un radio máximo de 18 px y 14 px.
+
 ## 2026-12-08 · Marriage web: sin imagen en cabecera y letra grande
 
 - Cabecera negra lisa, sin imagen. Letra más grande en toda la página web (texto 19 px, menú 18, botón 24, títulos 38, pie 18, logo 260×114) para lectura cómoda.
