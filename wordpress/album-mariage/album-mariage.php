@@ -2,14 +2,14 @@
 /*
 Plugin Name: Album Mariage
 Description: Album de mariage privé : accueil avec diaporama, galerie, notre histoire, nos amis et contact. Accès des invités par identifiant et mot de passe choisis par l'administrateur.
-Version: 1.0.4
+Version: 1.0.5
 Author: BeUnifyT
 Text Domain: album-mariage
 Requires at least: 6.0
 Requires PHP: 7.4
 */
 if (!defined('ABSPATH')) exit;
-define('AM_VER', '1.0.4');
+define('AM_VER', '1.0.5');
 define('AM_DIR', plugin_dir_path(__FILE__));
 define('AM_URL', plugin_dir_url(__FILE__));
 
@@ -143,6 +143,9 @@ function am_clean($v) {
 add_action('admin_menu', function () {
     add_menu_page('Album Mariage', 'Album Mariage', 'manage_options', 'album-mariage', 'am_admin', 'dashicons-heart', 3);
 });
+add_action('in_admin_header', function () {
+    if (($_GET['page'] ?? '') === 'album-mariage') { remove_all_actions('admin_notices'); remove_all_actions('all_admin_notices'); remove_all_actions('network_admin_notices'); }
+}, 1000);
 add_action('admin_enqueue_scripts', function ($h) {
     if ($h !== 'toplevel_page_album-mariage') return;
     wp_enqueue_media();
@@ -225,7 +228,7 @@ function am_admin() {
     #amList img{width:100%;height:130px;object-fit:contain;background:#f3f0ea;border-radius:6px;display:block}#amList input,#amList select{width:100%;margin-top:6px}#amList .x{float:right;color:#b42318;cursor:pointer;border:0;background:none;font-size:16px}
     .am .url{font-size:16px;padding:8px 12px;background:#f6f7f7;border:1px solid #ddd;border-radius:6px;display:inline-block}</style>
 
-    <div class="card"><h2>1. Accès des invités</h2>
+    <div class="card"><h2>1. Accès des invités (identifiant et mot de passe)</h2>
       <p class="big">Adresse de l'album à partager : <span class="url"><?php echo esc_html($url); ?></span> <a class="button" href="<?php echo esc_url($url); ?>" target="_blank">Ouvrir l'album</a></p>
       <form method="post" style="margin:0 0 12px"><?php wp_nonce_field('am_admin'); ?><input type="hidden" name="am_act" value="page"><label class="big">Page qui affiche l'album : <?php wp_dropdown_pages(['name' => 'am_page', 'selected' => am_page_id(), 'post_status' => ['publish', 'private', 'draft']]); ?></label> <button class="button">Utiliser cette page</button></form>
       <form method="post" style="margin:0 0 12px"><?php wp_nonce_field('am_admin'); ?><input type="hidden" name="am_act" value="home"><label class="big"><input type="checkbox" name="am_home" value="1" <?php checked(get_option('am_home')); ?> onchange="this.form.submit()"> Afficher l'album directement sur <b><?php echo esc_html(home_url('/')); ?></b> (adresse courte)</label></form>

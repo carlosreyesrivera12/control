@@ -569,3 +569,4 @@ Todo el cambio está en un único bloque `<style id="ui-2026-10-11">` + un `<scr
 - Restauración: a0867fc.
 - 2026-12-09 albode.fr: copia de seguridad de la base de datos con WPvivid (Dec-09-2026 10:55, en /home/albodes/www/wp-content/wpvividbackups; la copia completa con archivos se atascó en uploads 2,4 GB y se canceló). Extensión «Album Mariage» 1.0.2 instalada y activa; 67 fotos + textos/decoración importados; página https://albode.fr/album-mariage/ (se salta UnderConstructionPage solo en esa dirección). Todo lo demás de albode.fr sin cambios.
 - 2026-12-09 Album Mariage 1.0.4 en albode.fr: el álbum se muestra en https://albode.fr/mariage/ (página existente id 3082; su contenido original no se borra, solo no se muestra). Inicio albode.fr sin cambios. Selector de página y opción «adresse principale» en el panel.
+- 2026-12-09 Album Mariage 1.0.5: el panel oculta los avisos de otras extensiones para que «Accès des invités» quede arriba.
