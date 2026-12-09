@@ -2,14 +2,14 @@
 /*
 Plugin Name: Album Mariage
 Description: Album de mariage privé : accueil avec diaporama, galerie, notre histoire, nos amis et contact. Accès des invités par identifiant et mot de passe choisis par l'administrateur.
-Version: 1.0.5
+Version: 1.0.6
 Author: BeUnifyT
 Text Domain: album-mariage
 Requires at least: 6.0
 Requires PHP: 7.4
 */
 if (!defined('ABSPATH')) exit;
-define('AM_VER', '1.0.5');
+define('AM_VER', '1.0.6');
 define('AM_DIR', plugin_dir_path(__FILE__));
 define('AM_URL', plugin_dir_url(__FILE__));
 
@@ -128,7 +128,7 @@ add_action('rest_api_init', function () {
         $m[] = ['n' => sanitize_text_field((string) $r->get_param('n')), 'e' => sanitize_email((string) $r->get_param('e')), 'm' => sanitize_textarea_field((string) $r->get_param('m')), 'ts' => time() * 1000];
         update_option('am_msgs', array_slice($m, -500), false);
         $to = get_option('am_notify');
-        if ($to) wp_mail($to, 'Nouveau message sur l\'album de mariage', end($m)['n'] . " :\n\n" . end($m)['m']);
+        if ($to) wp_mail(array_map('trim', explode(',', $to)), 'Nouveau message sur l\'album de mariage', end($m)['n'] . " :\n\n" . end($m)['m']);
         return ['ok' => true];
     }]);
     register_rest_route('am/v1', '/msgs', ['methods' => 'GET', 'permission_callback' => $admin, 'callback' => function () { $m = get_option('am_msgs', []); return is_array($m) ? $m : []; }]);
@@ -198,7 +198,7 @@ function am_admin() {
             if ($u === '') $msg = 'Indiquez un identifiant.';
             elseif ($pw === '' && !$cur) $msg = 'Indiquez un mot de passe.';
             else { update_option('am_login', ['user' => $u, 'hash' => $pw !== '' ? wp_hash_password($pw) : $cur['hash']], false); $msg = 'Accès des invités enregistré. Les invités déjà entrés devront saisir le nouveau mot de passe s\'il a changé.'; }
-            update_option('am_notify', sanitize_email(wp_unslash($_POST['am_notify'] ?? '')), false);
+            update_option('am_notify', implode(', ', array_filter(array_map('sanitize_email', preg_split('/[\s,;]+/', (string) wp_unslash($_POST['am_notify'] ?? ''))), 'is_email')), false);
         } elseif ($act === 'import' && !empty($_FILES['am_zip']['tmp_name'])) {
             $msg = am_import_zip($_FILES['am_zip']['tmp_name'], !empty($_POST['am_replace']));
         } elseif ($act === 'order') {
@@ -235,7 +235,7 @@ function am_admin() {
       <form method="post"><?php wp_nonce_field('am_admin'); ?><input type="hidden" name="am_act" value="login">
       <table class="form-table"><tr><th>Identifiant des invités</th><td><input class="regular-text" name="am_user" value="<?php echo esc_attr($login['user'] ?? ''); ?>" required></td></tr>
       <tr><th>Mot de passe des invités</th><td><input class="regular-text" name="am_pass" type="text" autocomplete="new-password" placeholder="<?php echo $login ? 'Laisser vide pour garder l\'actuel' : 'Choisissez un mot de passe'; ?>"><p class="description">Le même identifiant et mot de passe pour toute la famille. Vous pouvez le changer quand vous voulez.</p></td></tr>
-      <tr><th>Recevoir les messages par e-mail</th><td><input class="regular-text" name="am_notify" type="email" value="<?php echo esc_attr(get_option('am_notify', '')); ?>" placeholder="votre.adresse@gmail.com"></td></tr></table>
+      <tr><th>Recevoir les messages par e-mail</th><td><input class="regular-text" name="am_notify" type="text" value="<?php echo esc_attr(get_option('am_notify', '')); ?>" placeholder="adresse1@gmail.com, adresse2@gmail.com"><p class="description">Une ou plusieurs adresses, séparées par une virgule.</p></td></tr></table>
       <?php submit_button('Enregistrer l\'accès'); ?></form></div>
 
     <div class="card"><h2>2. Photos : ordre, légendes et chapitres</h2>
