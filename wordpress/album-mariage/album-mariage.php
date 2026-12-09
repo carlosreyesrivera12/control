@@ -2,14 +2,14 @@
 /*
 Plugin Name: Album Mariage
 Description: Album de mariage privé : accueil avec diaporama, galerie, notre histoire, nos amis et contact. Accès des invités par identifiant et mot de passe choisis par l'administrateur.
-Version: 1.0.0
+Version: 1.0.2
 Author: BeUnifyT
 Text Domain: album-mariage
 Requires at least: 6.0
 Requires PHP: 7.4
 */
 if (!defined('ABSPATH')) exit;
-define('AM_VER', '1.0.0');
+define('AM_VER', '1.0.2');
 define('AM_DIR', plugin_dir_path(__FILE__));
 define('AM_URL', plugin_dir_url(__FILE__));
 
@@ -33,7 +33,16 @@ function am_ok() {
     return $t && isset($_COOKIE['am_auth']) && hash_equals($t, (string) $_COOKIE['am_auth']);
 }
 
-/* ── la página del álbum se muestra con su propia plantilla (sin el tema) ── */
+/* ── la página del álbum se muestra con su propia plantilla (sin el tema), antes que extensiones de «en construcción» ── */
+function am_is_album_request() {
+    $pid = am_page_id();
+    if (!$pid || is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) return false;
+    if (isset($_GET['page_id']) && (int) $_GET['page_id'] === $pid) return true;
+    $want = trailingslashit((string) wp_parse_url(get_permalink($pid), PHP_URL_PATH));
+    $got = trailingslashit((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH));
+    return $want !== '/' && $got === $want;
+}
+add_action('init', function () { if (am_is_album_request()) am_serve(); }, 1);
 add_action('template_redirect', function () {
     $pid = am_page_id();
     if (is_attachment()) {
@@ -41,6 +50,10 @@ add_action('template_redirect', function () {
         if ($p && (int) $p->post_parent === $pid && !am_ok()) { wp_safe_redirect(get_permalink($pid)); exit; }
     }
     if (!$pid || !is_page($pid)) return;
+    am_serve();
+}, 0);
+function am_serve() {
+    $pid = am_page_id();
     if (!empty($_POST['am_login'])) {
         $l = get_option('am_login');
         $ok = $l && isset($_POST['am_nonce']) && wp_verify_nonce($_POST['am_nonce'], 'am_login')
@@ -56,7 +69,7 @@ add_action('template_redirect', function () {
     nocache_headers();
     include AM_DIR . 'template.php';
     exit;
-});
+}
 add_filter('wp_robots', function ($r) { if (is_page(am_page_id())) { $r['noindex'] = true; $r['nofollow'] = true; } return $r; });
 
 /* ── datos para la web ── */
@@ -87,6 +100,24 @@ add_action('rest_api_init', function () {
         foreach ($ph as &$p) if ((string) $p['id'] === $id) { $p['cap'] = sanitize_text_field((string) $r->get_param('cap')); $p['wcat'] = sanitize_key((string) $r->get_param('wcat')); }
         update_option('am_photos', $ph, false);
         return ['ok' => true];
+    }]);
+    register_rest_route('am/v1', '/addphoto', ['methods' => 'POST', 'permission_callback' => $admin, 'callback' => function ($r) {
+        $id = preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $r->get_param('id'));
+        $ph = am_photos();
+        foreach ($ph as $p) if ((string) $p['id'] === $id) return ['ok' => true, 'skip' => true];
+        $d = (string) $r->get_param('data');
+        if (!preg_match('#^data:image/(jpeg|png|webp);base64,#', $d, $m)) return new WP_Error('bad', 'image', ['status' => 400]);
+        $bin = base64_decode(substr($d, strpos($d, ',') + 1));
+        if (!$bin) return new WP_Error('bad', 'image', ['status' => 400]);
+        require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
+        $tmp = wp_tempnam($id . '.jpg'); file_put_contents($tmp, $bin);
+        $cap = sanitize_text_field((string) $r->get_param('cap'));
+        $att = media_handle_sideload(['name' => 'mariage-' . $id . '.' . ($m[1] === 'jpeg' ? 'jpg' : $m[1]), 'tmp_name' => $tmp], am_page_id(), $cap);
+        if (is_wp_error($att)) { @unlink($tmp); return $att; }
+        $ph = am_photos();
+        $ph[] = ['id' => $id, 'att' => $att, 'cap' => $cap, 'wcat' => sanitize_key((string) $r->get_param('wcat'))];
+        update_option('am_photos', $ph, false);
+        return ['ok' => true, 'att' => $att];
     }]);
     register_rest_route('am/v1', '/msg', ['methods' => 'POST', 'permission_callback' => 'am_ok', 'callback' => function ($r) {
         $m = get_option('am_msgs', []);
