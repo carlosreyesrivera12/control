@@ -10,3 +10,4 @@
 - 2026-11-27 · CLOT: sistema para consultorio odontológico (Clínica Dental Clot) como pestaña encima de CCIB, en `CLOT.html`; acceso para todos los usuarios; datos en `cu1/clot`; si sirve al cliente se pasa a un repo propio.
 - 2026-12-05 · Reglas RTDB: añadidos `cu1/miba`, `cu1/ccib`, `cu1/clot`, `cu1/marriage` con el mismo acceso que `cu1/controlunificado` (copia previa en backups/rtdb-rules-2026-12-05-antes.json).
 - Fotos de la historia/favoritos/contacto: en modo edición, tocar una foto la cambia por la siguiente.
+- Web Marriage: fuente única en MARRIAGE.html; el plugin WP se regenera con tools/build-wp.py (no editar wordpress/album-mariage/assets/web.* a mano).

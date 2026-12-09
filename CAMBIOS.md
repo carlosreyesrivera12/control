@@ -559,3 +559,11 @@ Todo el cambio está en un único bloque `<style id="ui-2026-10-11">` + un `<scr
 - Formulario de contacto guarda mensajes en cu1/marriage/msgs (visibles en modo edición).
 - Punto de restauración: commit anterior b29d083.
 - v16: carrusel de Accueil alineado arriba con el texto (fijo al bajar), línea de tiempo de Notre histoire centrada con la foto principal, foto de Contact sin desbordar. Restauración: 0c1ac00.
+
+## 2026-12-09 — Marriage v17 + extensión WordPress «Album Mariage»
+- Accueil: diaporama a todo el ancho, fotos completas sin recorte (fondo difuminado de la misma foto), 7 transiciones (aleatorio por defecto), Pausa/Lecture, velocidad Lente/Normale/Rapide, efecto a elegir, pantalla completa; al tocar flechas se pausa.
+- Fotos niveladas y sin recorte en favoritos, galería (Grille/Mosaïque a elección del visitante), historia y contacto.
+- Nueva página «Nos amis»: línea de tiempo con año aproximado, nombres, texto y foto; añadir/mover/quitar.
+- Panel «Décorer la page» (modo edición): marcos (7 estilos), stickers arrastrables, textos libres por página, vaciar un texto lo oculta, export ZIP para WordPress.
+- wordpress/album-mariage/: extensión con acceso por identifiant/mot de passe fijo, panel admin (orden por arrastre, leyendas, capítulos, importación ZIP, mensajes), edición en la propia web para el admin. Generada con tools/build-wp.py desde MARRIAGE.html. Probada en WordPress real (local).
+- Restauración: a0867fc.

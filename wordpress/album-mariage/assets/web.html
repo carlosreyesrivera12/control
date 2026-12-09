@@ -1,0 +1,87 @@
+<div id="web">
+  <div class="wbar"><button id="wEdit" onclick="webEdit()">Modifier les textes</button><button id="wBack" onclick="closeWeb()">← Retour à l'album</button></div>
+  <header class="w-head" id="wHead"><div class="w-row">
+    <div class="w-logo" onclick="webView('home')"><div class="l1" data-wk="t" data-ph="TITRE"></div><div class="l2" data-wk="s" data-ph="prénoms"></div><div class="l3" data-wk="d" data-ph="LIEU · DATE"></div></div>
+    <nav class="w-nav"><a data-v="home" onclick="webView('home')" data-wk="n1"></a><a data-v="gal" onclick="webView('gal')" data-wk="n2"></a><a data-v="hist" onclick="webView('hist')" data-wk="n3"></a><a data-v="amis" onclick="webView('amis')" data-wk="n5"></a><a data-v="contact" onclick="webView('contact')" data-wk="n4"></a><a class="w-play" onclick="wlOpen(0,1)" title="Diaporama" aria-label="Diaporama"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></a></nav>
+  </div></header>
+
+  <main id="wMain">
+  <section class="w-view" data-v="home">
+    <div class="w-hero w-rv"><div class="w-row">
+      <div class="w-stage" id="wCar"></div>
+      <div class="w-prog"><i id="wProg"></i></div>
+      <div class="w-ctl" id="wCtl"></div>
+      <div class="w-intro"><div><div class="w-kick" data-wk="kicker"></div><h1 class="w-h1" tabindex="-1" data-wk="htitle"></h1><p class="w-sub" data-wk="hsub"></p>
+        <div class="w-btns"><a class="w-btn" onclick="webView('gal')" data-wk="btn"></a><a class="w-btn sec" onclick="webView('hist')" data-wk="btn2"></a></div></div>
+        <p class="w-p" data-wk="intro" data-ph="Votre texte…"></p></div>
+    </div></div>
+    <div class="w-stats w-rv"><div class="w-row"><div class="w-stat"><b id="wCount"></b><span data-wk="st1"></span></div><div class="w-stat"><b data-wk="s2n"></b><span data-wk="st2"></span></div><div class="w-stat"><b data-wk="s3n"></b><span data-wk="st3"></span></div></div></div>
+    <div class="w-favs w-rv"><div class="w-row"><h2 class="w-h2" data-wk="favt"></h2><p class="w-sub" data-wk="favs"></p><div class="w-grid3" id="wFavs"></div></div></div>
+    <div class="w-quote w-rv"><div class="w-row"><div class="q" data-wk="q1"></div><div class="q2" data-wk="q1b"></div></div></div>
+    <div class="w-row"><div class="w-cta w-rv"><h2 class="w-h2" data-wk="ctat"></h2><p data-wk="ctas"></p><div class="w-btns"><a class="w-btn" onclick="webView('gal')" data-wk="ctab"></a></div></div></div>
+  <div class="w-xbs"></div></section>
+
+  <section class="w-view" data-v="gal">
+    <div class="w-ph w-rv"><div class="w-row"><h1 class="w-h1" tabindex="-1" data-wk="galt"></h1><p class="w-sub" data-wk="gals"></p><div class="w-pill" id="wGPill"></div><div class="w-filt" id="wFilt"></div><div class="w-gdisp w-ctl" id="wGDisp"></div></div></div>
+    <div class="w-galv"><div class="w-row" id="wChap"></div></div>
+    <div class="w-row" style="padding-top:56px"><div class="w-cta w-rv"><div class="w-btns"><a class="w-btn sec" onclick="webView('home')" data-wk="gcta1"></a><a class="w-btn" onclick="webView('hist')" data-wk="gcta2"></a></div></div></div>
+  <div class="w-xbs"></div></section>
+
+  <section class="w-view" data-v="hist">
+    <div class="w-hhero w-rv"><h1 class="w-h1" tabindex="-1" data-wk="hist"></h1><p class="w-sub" data-wk="hsub2"></p><p class="w-p" data-wk="hintro"></p>
+      <figure class="w-big"><div class="w-slot" data-slot="hh:0"></div><figcaption data-wk="hcap"></figcaption></figure></div>
+    <div class="w-tl" id="wTl"></div>
+    <div class="w-row"><div class="w-quote w-rv"><div class="q" data-wk="hq"></div></div>
+      <div class="w-cta w-rv"><h2 class="w-h2" data-wk="hctat"></h2><div class="w-btns"><a class="w-btn" onclick="webView('gal')" data-wk="hctab"></a></div></div></div>
+  <div class="w-xbs"></div></section>
+
+  <section class="w-view" data-v="amis">
+    <div class="w-ph w-rv"><div class="w-row"><h1 class="w-h1" tabindex="-1" data-wk="amt"></h1><p class="w-sub" data-wk="ams"></p></div></div>
+    <div class="w-amis" id="wAmis"></div>
+    <button class="w-add" onclick="amiAdd()">+ Ajouter un ami</button>
+    <div class="w-row"><div class="w-quote w-rv"><div class="q" data-wk="amq"></div></div></div>
+  <div class="w-xbs"></div></section>
+
+  <section class="w-view" data-v="contact">
+    <div class="w-ph w-rv"><div class="w-row"><h1 class="w-h1" tabindex="-1" data-wk="ct"></h1><p class="w-sub" style="font-weight:700" data-wk="cts"></p><p class="w-sub" data-wk="cti"></p></div></div>
+    <div class="w-cgrid w-rv">
+      <form class="w-form" id="wForm" onsubmit="return webSend(event)">
+        <div class="fld"><label for="wfN" data-wk="fl1"></label><input id="wfN" autocomplete="given-name" required><div class="help" data-wk="fh1"></div></div>
+        <div class="fld"><label for="wfE" data-wk="fl2"></label><input id="wfE" type="email" inputmode="email" autocomplete="email"><div class="help" data-wk="fh2"></div></div>
+        <div class="fld"><label for="wfM" data-wk="fl3"></label><textarea id="wfM" required></textarea></div>
+        <button class="w-btn" type="submit" data-wk="fbtn"></button>
+        <div class="w-ok" id="wOk" data-wk="fok"></div>
+      </form>
+      <div>
+        <div class="w-ccard"><h3 data-wk="cct"></h3>
+          <div class="w-ci"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2z" opacity=".25"/><path d="M2 5l10 8 10-8v2l-10 8L2 7z"/></svg><div><b data-wk="cl1"></b><div data-wk="mail" data-ph="adresse@exemple.fr"></div></div></div>
+          <div class="w-ci"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><div><b data-wk="cl2"></b><div data-wk="tel" data-ph="06 00 00 00 00"></div></div></div>
+          <div class="w-ci"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b data-wk="cl3"></b><div data-wk="d2"></div></div></div>
+        </div>
+        <figure class="w-cph"><div class="w-slot" data-slot="ct:0"></div><figcaption data-wk="ccap"></figcaption></figure>
+      </div>
+    </div>
+    <div class="w-priv w-rv" data-wk="cpriv"></div>
+    <div class="w-msgs w-edit-only" id="wMsgs"></div>
+    <div class="w-ret"><a class="w-btn sec" onclick="webView('home')" data-wk="cret"></a></div>
+  <div class="w-xbs"></div></section>
+  </main>
+
+  <footer class="w-foot" id="wFoot"><div class="w-row">
+    <div><div class="w-fh" data-wk="f1"></div>
+      <div class="w-fi"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2z" opacity=".25"/><path d="M2 5l10 8 10-8v2l-10 8L2 7z"/></svg><div class="t" data-wk="mail" data-ph="adresse@exemple.fr"></div></div>
+      <div class="w-fi"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><div class="t" data-wk="tel" data-ph="06 00 00 00 00"></div></div>
+    </div>
+    <div><div class="w-fh" data-wk="f2"></div>
+      <div class="w-fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><div><div class="t big" data-wk="t2"></div><div class="t" data-wk="d2"></div></div></div>
+    </div>
+    <div><div class="w-fh" data-wk="f3"></div>
+      <div class="w-soc"><a style="background:#3b5998" onclick="webShare('fb')" title="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a><a style="background:#ea2c59" onclick="webShare('ig')" title="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a></div>
+    </div>
+  </div></footer>
+  <div class="w-legal"><a onclick="webView('home')" data-wk="l1"></a><a onclick="webView('gal')" data-wk="l2"></a><a onclick="webView('contact')" data-wk="l3"></a><div class="l2" data-wk="legal2"></div></div>
+
+  <div class="w-deco" id="wDeco"></div>
+  <div class="w-stkb" id="wStkB"><button onclick="stkSize(-1)" title="Plus petit">−</button><button onclick="stkSize(1)" title="Plus grand">+</button><button onclick="stkDel()" title="Supprimer">×</button></div>
+  <div id="wLb" onclick="if(event.target===this)wlClose()"><button class="wl-b wl-x" onclick="wlClose()" title="Fermer" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="wl-b wl-p" onclick="wlGo(-1,1)" title="Photo précédente" aria-label="Photo précédente"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><img id="wlImg" alt=""><div class="cap" id="wlCap"></div><div class="cnt" id="wlCnt"></div><button class="wl-b wl-pp" id="wlPP" onclick="wlTog()" title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button class="wl-b wl-n" onclick="wlGo(1,1)" title="Photo suivante" aria-label="Photo suivante"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
