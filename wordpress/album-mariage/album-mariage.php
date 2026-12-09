@@ -2,14 +2,14 @@
 /*
 Plugin Name: Album Mariage
 Description: Album de mariage privé : accueil avec diaporama, galerie, notre histoire, nos amis et contact. Accès des invités par identifiant et mot de passe choisis par l'administrateur.
-Version: 1.0.2
+Version: 1.0.4
 Author: BeUnifyT
 Text Domain: album-mariage
 Requires at least: 6.0
 Requires PHP: 7.4
 */
 if (!defined('ABSPATH')) exit;
-define('AM_VER', '1.0.2');
+define('AM_VER', '1.0.4');
 define('AM_DIR', plugin_dir_path(__FILE__));
 define('AM_URL', plugin_dir_url(__FILE__));
 
@@ -40,14 +40,17 @@ function am_is_album_request() {
     if (isset($_GET['page_id']) && (int) $_GET['page_id'] === $pid) return true;
     $want = trailingslashit((string) wp_parse_url(get_permalink($pid), PHP_URL_PATH));
     $got = trailingslashit((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH));
-    return $want !== '/' && $got === $want;
+    if ($want !== '/' && $got === $want) return true;
+    if (get_option('am_home') && $got === trailingslashit((string) wp_parse_url(home_url('/'), PHP_URL_PATH)) && !array_diff(array_keys($_GET), ['am_err'])) { $GLOBALS['am_at_home'] = true; return true; }
+    return false;
 }
+function am_url() { return get_option('am_home') ? home_url('/') : get_permalink(am_page_id()); }
 add_action('init', function () { if (am_is_album_request()) am_serve(); }, 1);
 add_action('template_redirect', function () {
     $pid = am_page_id();
     if (is_attachment()) {
         $p = get_post();
-        if ($p && (int) $p->post_parent === $pid && !am_ok()) { wp_safe_redirect(get_permalink($pid)); exit; }
+        if ($p && in_array((int) $p->ID, array_map('intval', wp_list_pluck(am_photos(), 'att')), true) && !am_ok()) { wp_safe_redirect(get_permalink($pid)); exit; }
     }
     if (!$pid || !is_page($pid)) return;
     am_serve();
@@ -61,10 +64,10 @@ function am_serve() {
             && wp_check_password(wp_unslash($_POST['am_pass'] ?? ''), $l['hash']);
         if ($ok) {
             setcookie('am_auth', am_token(), ['expires' => time() + 60 * DAY_IN_SECONDS, 'path' => COOKIEPATH ?: '/', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax']);
-            wp_safe_redirect(get_permalink($pid)); exit;
+            wp_safe_redirect(!empty($GLOBALS['am_at_home']) ? home_url('/') : get_permalink($pid)); exit;
         }
         sleep(1);
-        wp_safe_redirect(add_query_arg('am_err', 1, get_permalink($pid))); exit;
+        wp_safe_redirect(add_query_arg('am_err', 1, !empty($GLOBALS['am_at_home']) ? home_url('/') : get_permalink($pid))); exit;
     }
     nocache_headers();
     include AM_DIR . 'template.php';
@@ -208,9 +211,11 @@ function am_admin() {
                 $out[] = $p;
             }
             update_option('am_photos', $out, false); $msg = 'Ordre et légendes enregistrés (' . count($out) . ' photos).';
+        } elseif ($act === 'page') { $np = (int) ($_POST['am_page'] ?? 0); if ($np && get_post($np)) { update_option('am_page', $np); update_option('am_home', 0, false); $msg = 'L\'album s\'affiche maintenant sur ' . get_permalink($np) . ' (le contenu d\'origine de cette page n\'est pas supprimé).'; }
+        } elseif ($act === 'home') { update_option('am_home', !empty($_POST['am_home']) ? 1 : 0, false); $msg = get_option('am_home') ? 'L\'album s\'affiche maintenant à l\'adresse principale du site.' : 'L\'album n\'est plus sur l\'adresse principale.';
         } elseif ($act === 'delmsgs') { update_option('am_msgs', [], false); $msg = 'Messages supprimés.'; }
     }
-    $login = get_option('am_login'); $url = get_permalink(am_page_id()); $ph = am_photos(); $msgs = get_option('am_msgs', []);
+    $login = get_option('am_login'); $url = am_url(); $ph = am_photos(); $msgs = get_option('am_msgs', []);
     $cats = ['' => 'Automatique', 'cer' => 'La cérémonie', 'fete' => 'La fête', 'fam' => 'La famille et les amis', 'det' => 'Les détails'];
     ?>
     <div class="wrap am"><h1>💍 Album Mariage</h1>
@@ -222,6 +227,8 @@ function am_admin() {
 
     <div class="card"><h2>1. Accès des invités</h2>
       <p class="big">Adresse de l'album à partager : <span class="url"><?php echo esc_html($url); ?></span> <a class="button" href="<?php echo esc_url($url); ?>" target="_blank">Ouvrir l'album</a></p>
+      <form method="post" style="margin:0 0 12px"><?php wp_nonce_field('am_admin'); ?><input type="hidden" name="am_act" value="page"><label class="big">Page qui affiche l'album : <?php wp_dropdown_pages(['name' => 'am_page', 'selected' => am_page_id(), 'post_status' => ['publish', 'private', 'draft']]); ?></label> <button class="button">Utiliser cette page</button></form>
+      <form method="post" style="margin:0 0 12px"><?php wp_nonce_field('am_admin'); ?><input type="hidden" name="am_act" value="home"><label class="big"><input type="checkbox" name="am_home" value="1" <?php checked(get_option('am_home')); ?> onchange="this.form.submit()"> Afficher l'album directement sur <b><?php echo esc_html(home_url('/')); ?></b> (adresse courte)</label></form>
       <form method="post"><?php wp_nonce_field('am_admin'); ?><input type="hidden" name="am_act" value="login">
       <table class="form-table"><tr><th>Identifiant des invités</th><td><input class="regular-text" name="am_user" value="<?php echo esc_attr($login['user'] ?? ''); ?>" required></td></tr>
       <tr><th>Mot de passe des invités</th><td><input class="regular-text" name="am_pass" type="text" autocomplete="new-password" placeholder="<?php echo $login ? 'Laisser vide pour garder l\'actuel' : 'Choisissez un mot de passe'; ?>"><p class="description">Le même identifiant et mot de passe pour toute la famille. Vous pouvez le changer quand vous voulez.</p></td></tr>
