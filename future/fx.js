@@ -22,6 +22,7 @@ FX.S=S;FX.LIM=LIM;FX.VER=FX_VER;
 /* ── Iconos (trazo 1.75) ── */
 function sv(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
 var I={
+  gallows:sv('<path d="M4 22h10M7 22V2h10v4"/><circle cx="17" cy="9" r="3"/><path d="M17 12v5M14 15h6"/>'),
   heart:sv('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'),
   tooth:sv('<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 3 6.5 1.5 0 1.7-3 2.2-5 .3-1.2 1-1.5 1.8-1.5s1.5.3 1.8 1.5c.5 2 .7 5 2.2 5 2 0 2.5-3.5 3-6.5.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>'),
   truck:sv('<path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>'),
@@ -336,6 +337,7 @@ function renderNav(){
   });
   if(typeof window.buOpenMiba==='function')h='<div class="fx-ngrp"><button type="button" class="fx-ni" data-fx="miba" title="MIBA · Logística de empresa">'+I.truck+'<span>MIBA</span></button></div>'+h;
   if(typeof window.buOpenCcib==='function')h='<div class="fx-ngrp"><button type="button" class="fx-ni" data-fx="ccib" title="CCIB · Pedido de personal">'+I.bldg+'<span>CCIB</span></button></div>'+h;
+  if(typeof window.buOpenAhorcado==='function'&&((window.buAhorcadoUser&&window.buAhorcadoUser())||{}).rol!=='empresa')h='<div class="fx-ngrp"><button type="button" class="fx-ni" data-fx="ahorcado" title="Ahorcado · Juego">'+I.gallows+'<span>Ahorcado</span></button></div>'+h;
   if(typeof window.buOpenMarriage==='function'&&((window.buMarriageUser&&window.buMarriageUser())||{}).rol!=='empresa')h='<div class="fx-ngrp"><button type="button" class="fx-ni" data-fx="marriage" title="Marriage · Álbum de fotos">'+I.heart+'<span>Marriage</span></button></div>'+h;
   if(typeof window.buOpenClot==='function'&&((window.buClotUser&&window.buClotUser())||{}).rol!=='empresa')h='<div class="fx-ngrp"><button type="button" class="fx-ni" data-fx="clot" title="CLOT · Clínica dental">'+I.tooth+'<span>CLOT</span></button></div>'+h;
   var rail=document.body.classList.contains('fx-rail');
@@ -589,6 +591,7 @@ A.go=function(el){fxGo(el.getAttribute('data-tab'));};
 A.system=function(){closeMenu();FX.drawer.close();document.body.classList.remove('fx-navopen');S.page='system';scrollTop();fxSync();};
 A.classic=function(){fxExit();};
 A.ccib=function(){closeMenu();FX.drawer.close();document.body.classList.remove('fx-navopen');if(typeof window.buOpenCcib==='function')window.buOpenCcib();};
+A.ahorcado=function(){closeMenu();FX.drawer.close();document.body.classList.remove('fx-navopen');if(typeof window.buOpenAhorcado==='function')window.buOpenAhorcado();};
 A.marriage=function(){closeMenu();FX.drawer.close();document.body.classList.remove('fx-navopen');if(typeof window.buOpenMarriage==='function')window.buOpenMarriage();};
 A.clot=function(){closeMenu();FX.drawer.close();document.body.classList.remove('fx-navopen');if(typeof window.buOpenClot==='function')window.buOpenClot();};
 A.miba=function(){closeMenu();FX.drawer.close();document.body.classList.remove('fx-navopen');if(typeof window.buOpenMiba==='function')window.buOpenMiba();};
