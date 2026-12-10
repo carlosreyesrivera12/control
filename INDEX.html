@@ -1181,6 +1181,8 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
   <button class="btn-tab tg-orig" data-tab="clot" style="display:none" onclick="goTab('clot',this)" draggable="true" ondragstart="tabDragStart(event)" ondragover="tabDragOver(event)" ondragleave="tabDragLeave(event)" ondrop="tabDrop(event)" ondragend="tabDragEnd(event)"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 3 6.5 1.5 0 1.7-3 2.2-5 .3-1.2 1-1.5 1.8-1.5s1.5.3 1.8 1.5c.5 2 .7 5 2.2 5 2 0 2.5-3.5 3-6.5.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>CLOT</button>
   <!-- MARRIAGE 2026-12-05 · álbum de fotos (MARRIAGE.html en iframe). Visible igual que CLOT. Quitar: este botón, el div tab-marriage, el bloque MARRIAGE del final, 'marriage' en TG_MAP/_map/permiso y MARRIAGE.html -->
   <button class="btn-tab tg-orig" data-tab="marriage" style="display:none" onclick="goTab('marriage',this)" draggable="true" ondragstart="tabDragStart(event)" ondragover="tabDragOver(event)" ondragleave="tabDragLeave(event)" ondrop="tabDrop(event)" ondragend="tabDragEnd(event)"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Marriage</button>
+  <!-- AHORCADO 2026-12-10 · juego del ahorcado (AHORCADO.html en iframe, sin datos). Visible igual que Marriage. Quitar: este botón, el div tab-ahorcado, 'ahorcado' en TG_MAP/_map/permiso y AHORCADO.html -->
+  <button class="btn-tab tg-orig" data-tab="ahorcado" style="display:none" onclick="goTab('ahorcado',this)" draggable="true" ondragstart="tabDragStart(event)" ondragover="tabDragOver(event)" ondragleave="tabDragLeave(event)" ondrop="tabDrop(event)" ondragend="tabDragEnd(event)"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 22h10M7 22V2h10v4"/><circle cx="17" cy="9" r="3"/><path d="M17 12v5M14 15h6"/></svg>Ahorcado</button>
   <!-- CCIB 2026-10-31 · pedidos de personal por zonas (CCIB.html en iframe). Quitar: este botón, el div tab-ccib, el bloque CCIB del final, 'ccib' en TG_MAP/defT y CCIB.html + carpeta ccib/ -->
   <button class="btn-tab tg-orig" data-tab="ccib" style="display:none" onclick="goTab('ccib',this)" draggable="true" ondragstart="tabDragStart(event)" ondragover="tabDragOver(event)" ondragleave="tabDragLeave(event)" ondrop="tabDrop(event)" ondragend="tabDragEnd(event)"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>CCIB</button>
   <!-- SEP2 -->
@@ -1712,6 +1714,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.querySele
   <div id="tab-empresas"    style="display:none"></div>
   <div id="tab-marriage" style="display:none"><iframe id="buMarriageTabFr" title="Marriage" style="width:100%;height:calc(100vh - 130px);min-height:520px;border:0;background:#f4efe8"></iframe></div>
   <div id="tab-clot"        style="display:none"><iframe id="buClotTabFr" title="CLOT" style="width:100%;height:calc(100vh - 130px);min-height:520px;border:0;background:#f5f7f9"></iframe></div>
+  <div id="tab-ahorcado" style="display:none"><iframe id="buAhorcadoTabFr" title="Ahorcado" style="width:100%;height:calc(100vh - 130px);min-height:520px;border:0;background:#f6f7f9"></iframe></div>
   <div id="tab-ccib"        style="display:none"><iframe id="buCcibTabFr" title="CCIB" style="width:100%;height:calc(100vh - 130px);min-height:520px;border:0;background:#f6f7f9"></iframe></div>
 </div></div>
 <input type="file" id="xlsxCond" accept=".xlsx,.xls,.csv" style="display:none" onchange="importXlsxCond(this)">
@@ -3835,7 +3838,7 @@ function loginSuccess(u){
   document.querySelectorAll('#mainTabs .btn-tab').forEach(b=>{
     if(b.dataset.tab){
       b.style.display='';  // limpiar cualquier inline previo
-      const _perm=b.dataset.tab==='btnstats'?_verDatos:((b.dataset.tab==='clot'||b.dataset.tab==='marriage')?(u.rol!=='empresa'):(b.dataset.tab==='ccib'?(_verDatos||allowed.includes('ccib')):allowed.includes(b.dataset.tab)));
+      const _perm=b.dataset.tab==='btnstats'?_verDatos:((b.dataset.tab==='clot'||b.dataset.tab==='marriage'||b.dataset.tab==='ahorcado')?(u.rol!=='empresa'):(b.dataset.tab==='ccib'?(_verDatos||allowed.includes('ccib')):allowed.includes(b.dataset.tab)));
       b.setAttribute('data-perm-hidden',_perm?'0':'1');
     }
   });
@@ -3923,7 +3926,7 @@ function goTab(tab,btn){curTab=tab;try{localStorage.setItem(SK+'_tab',tab);}catc
   // El contenido pesado del tab (canvas de impresión, dashboards) se renderiza
   // en el siguiente frame → la pantalla aparece de arriba hacia abajo, sin lag.
   renderHdr();
-  var _map={dash:renderDash,ingresos:renderIngresos,ingresos2:renderIngresos2,flota:renderFlota,conductores:renderConductores,agenda:renderAgenda,analytics:renderAnalytics,vehiculos:renderVehiculos,auditoria:renderAuditoria,papelera:renderPapelera,impresion:renderImpresion,recintos:renderRecintos,eventos:renderEventosTab,mensajes:renderMensajesTab,usuarios:function(){renderUsuarios();setTimeout(function(){if(window._OCR&&typeof window._OCR.renderStats==='function')window._OCR.renderStats();},200);},empresas:function(){if(typeof renderEmpresasTab==='function')renderEmpresasTab();},ccib:function(){var f=document.getElementById('buCcibTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CCIB.html?v=16');},clot:function(){var f=document.getElementById('buClotTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CLOT.html?v=2');},marriage:function(){var f=document.getElementById('buMarriageTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','MARRIAGE.html?v=17');}};
+  var _map={dash:renderDash,ingresos:renderIngresos,ingresos2:renderIngresos2,flota:renderFlota,conductores:renderConductores,agenda:renderAgenda,analytics:renderAnalytics,vehiculos:renderVehiculos,auditoria:renderAuditoria,papelera:renderPapelera,impresion:renderImpresion,recintos:renderRecintos,eventos:renderEventosTab,mensajes:renderMensajesTab,usuarios:function(){renderUsuarios();setTimeout(function(){if(window._OCR&&typeof window._OCR.renderStats==='function')window._OCR.renderStats();},200);},empresas:function(){if(typeof renderEmpresasTab==='function')renderEmpresasTab();},ccib:function(){var f=document.getElementById('buCcibTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CCIB.html?v=16');},clot:function(){var f=document.getElementById('buClotTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','CLOT.html?v=2');},marriage:function(){var f=document.getElementById('buMarriageTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','MARRIAGE.html?v=17');},ahorcado:function(){var f=document.getElementById('buAhorcadoTabFr');if(f&&!f.getAttribute('src'))f.setAttribute('src','AHORCADO.html?v=1');}};
   var _renderTab=_map[tab]||function(){};
   // Tabs ligeros: render inmediato. Tabs pesados (impresión): diferir un frame
   // para que header + barras se dibujen ya, sin esperar al canvas.
@@ -14500,7 +14503,7 @@ document.addEventListener('click',function(e){
 // ═══════════════════════════════════════════════════════
 const TG_MAP={
   op:['ingresos','ingresos2','agenda','mensajes'],
-  per:['conductores','flota','empresas','clot','marriage','ccib'],
+  per:['conductores','flota','empresas','clot','marriage','ahorcado','ccib'],
   cfg:['recintos','eventos','impresion','usuarios','auditoria','papelera'],
   dat:['dash','analytics','vehiculos','btnstats']
 };

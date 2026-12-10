@@ -571,3 +571,4 @@ Todo el cambio está en un único bloque `<style id="ui-2026-10-11">` + un `<scr
 - 2026-12-09 Album Mariage 1.0.4 en albode.fr: el álbum se muestra en https://albode.fr/mariage/ (página existente id 3082; su contenido original no se borra, solo no se muestra). Inicio albode.fr sin cambios. Selector de página y opción «adresse principale» en el panel.
 - 2026-12-09 Album Mariage 1.0.5: el panel oculta los avisos de otras extensiones para que «Accès des invités» quede arriba.
 - 2026-12-09 Album Mariage 1.0.6: varios correos para los mensajes (separados por coma). Acceso invitados guardado en albode.fr (usuario RENNES).
+- 2026-12-10 · AHORCADO: nuevo AHORCADO.html + botón/div tab-ahorcado en INDEX.html (TG_MAP per, _map, permiso). Restaurar: quitar esos 5 puntos y borrar AHORCADO.html.

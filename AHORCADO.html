@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahorcado</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7f9;color:#1b1f24}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 12px}
+.card{background:#fff;border:1px solid #e2e5ea;border-radius:10px;padding:16px;margin-bottom:12px}
+label{font-weight:600;display:block;margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=password],input[type=text]{flex:1;min-width:200px;font-size:18px;padding:10px 12px;border:1px solid #c9ced6;border-radius:8px;text-transform:uppercase}
+button{font:inherit;font-weight:600;padding:10px 14px;border-radius:8px;border:1px solid #c9ced6;background:#fff;cursor:pointer}
+button.pri{background:#1f6feb;color:#fff;border-color:#1f6feb}
+button:disabled{opacity:.35;cursor:default}
+.err{color:#c62828;font-size:14px;min-height:18px;margin-top:6px}
+.game{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+svg{width:200px;height:230px;flex-shrink:0}
+svg .p{stroke:#1b1f24;stroke-width:4;fill:none;stroke-linecap:round;display:none}
+svg .p.on{display:inline}
+svg .g{stroke:#7a5230;stroke-width:5;fill:none;stroke-linecap:round}
+.side{flex:1;min-width:240px}
+.word{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:14px}
+.w{display:flex;gap:6px}
+.l{width:30px;height:40px;border-bottom:3px solid #1b1f24;font-size:26px;font-weight:700;text-align:center;line-height:40px}
+.l.sp{border:0;width:auto}
+.l.miss{color:#c62828}
+.info{font-size:15px;margin-bottom:10px}
+.kb{display:flex;flex-wrap:wrap;gap:6px}
+.kb button{width:42px;height:42px;padding:0;font-size:17px}
+.kb button.ok{background:#2e7d32;color:#fff;border-color:#2e7d32;opacity:1}
+.kb button.ko{background:#c62828;color:#fff;border-color:#c62828;opacity:1}
+.msg{font-size:20px;font-weight:700;margin:10px 0}
+.msg.win{color:#2e7d32}.msg.lose{color:#c62828}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ahorcado</h1>
+
+  <div class="card" id="setup">
+    <label for="secret">1 · Escribe la palabra o frase secreta</label>
+    <div class="row">
+      <input id="secret" type="password" autocomplete="off" maxlength="40" placeholder="Que nadie mire…">
+      <button type="button" id="peek" title="Mostrar u ocultar lo que escribes">👁 Ver</button>
+      <button type="button" class="pri" id="hideBtn">2 · Ocultar y jugar</button>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="card hide" id="play">
+    <div class="game">
+      <svg viewBox="0 0 200 230" aria-label="Muñeco del ahorcado">
+        <line class="g" x1="20" y1="220" x2="120" y2="220"/>
+        <line class="g" x1="50" y1="220" x2="50" y2="15"/>
+        <line class="g" x1="50" y1="15" x2="140" y2="15"/>
+        <line class="g" x1="140" y1="15" x2="140" y2="45"/>
+        <circle class="p" cx="140" cy="62" r="17"/>
+        <line class="p" x1="140" y1="79" x2="140" y2="140"/>
+        <line class="p" x1="140" y1="95" x2="115" y2="122"/>
+        <line class="p" x1="140" y1="95" x2="165" y2="122"/>
+        <line class="p" x1="140" y1="140" x2="118" y2="180"/>
+        <line class="p" x1="140" y1="140" x2="162" y2="180"/>
+      </svg>
+      <div class="side">
+        <div class="word" id="word"></div>
+        <div class="info" id="info"></div>
+        <div class="msg" id="msg"></div>
+        <div class="kb" id="kb"></div>
+        <div class="row" style="margin-top:14px">
+          <button type="button" id="reveal">Rendirse</button>
+          <button type="button" class="pri" id="again">Nueva palabra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var MAX=6, LETTERS='ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
+  var secret='', guessed={}, fails=0, over=false;
+  var $=function(id){return document.getElementById(id)};
+  // Quita tildes pero conserva la Ñ
+  function norm(c){return c==='Ñ'?'Ñ':c.normalize('NFD').replace(/[̀-ͯ]/g,'')}
+  function isLetter(c){return LETTERS.indexOf(norm(c))>=0}
+
+  $('peek').onclick=function(){var i=$('secret');i.type=i.type==='password'?'text':'password'};
+  $('secret').addEventListener('keydown',function(e){if(e.key==='Enter')start()});
+  $('hideBtn').onclick=start;
+  $('again').onclick=function(){$('play').classList.add('hide');$('setup').classList.remove('hide');$('secret').value='';$('secret').type='password';$('secret').focus()};
+  $('reveal').onclick=function(){if(!over)end(false)};
+  document.addEventListener('keydown',function(e){
+    if($('play').classList.contains('hide')||over)return;
+    var k=(e.key||'').toUpperCase();if(k.length===1&&LETTERS.indexOf(k)>=0)guess(k);
+  });
+
+  function start(){
+    var v=$('secret').value.trim().replace(/\s+/g,' ').toUpperCase();
+    var letters=v.split('').filter(isLetter);
+    if(!letters.length){$('err').textContent='Escribe al menos una letra.';return}
+    if(v.split('').some(function(c){return c!==' '&&!isLetter(c)})){$('err').textContent='Solo letras y espacios.';return}
+    $('err').textContent='';secret=v;guessed={};fails=0;over=false;$('secret').value='';
+    $('setup').classList.add('hide');$('play').classList.remove('hide');
+    $('reveal').disabled=false;buildKb();render();
+  }
+  function buildKb(){
+    var kb=$('kb');kb.innerHTML='';
+    LETTERS.forEach(function(L){var b=document.createElement('button');b.type='button';b.textContent=L;b.dataset.l=L;b.onclick=function(){guess(L)};kb.appendChild(b)});
+  }
+  function guess(L){
+    if(over||guessed[L])return;guessed[L]=true;
+    var hit=secret.split('').some(function(c){return norm(c)===L});
+    var b=$('kb').querySelector('[data-l="'+L+'"]');b.disabled=true;b.classList.add(hit?'ok':'ko');
+    if(!hit)fails++;
+    render();
+    if(fails>=MAX)end(false);
+    else if(secret.split('').every(function(c){return c===' '||guessed[norm(c)]}))end(true);
+  }
+  function render(showAll){
+    var w=$('word');w.innerHTML='';
+    secret.split(' ').forEach(function(word){
+      var g=document.createElement('div');g.className='w';
+      word.split('').forEach(function(c){var d=document.createElement('div');d.className='l';var known=guessed[norm(c)];d.textContent=known||showAll?c:'';if(showAll&&!known)d.classList.add('miss');g.appendChild(d)});
+      w.appendChild(g);
+    });
+    var parts=document.querySelectorAll('svg .p');
+    for(var i=0;i<parts.length;i++)parts[i].classList.toggle('on',i<fails);
+    $('info').textContent='Fallos: '+fails+' de '+MAX;
+    if(!over){$('msg').textContent='';$('msg').className='msg'}
+  }
+  function end(win){
+    over=true;$('reveal').disabled=true;
+    $('kb').querySelectorAll('button').forEach(function(b){b.disabled=true});
+    render(!win);
+    $('msg').className='msg '+(win?'win':'lose');
+    $('msg').textContent=win?'¡Adivinado! 🎉':'Ahorcado. La palabra era: '+secret;
+  }
+  $('secret').focus();
+})();
+</script>
+</body>
+</html>
