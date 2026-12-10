@@ -573,3 +573,4 @@ Todo el cambio está en un único bloque `<style id="ui-2026-10-11">` + un `<scr
 - 2026-12-09 Album Mariage 1.0.6: varios correos para los mensajes (separados por coma). Acceso invitados guardado en albode.fr (usuario RENNES).
 - 2026-12-10 · AHORCADO: nuevo AHORCADO.html + botón/div tab-ahorcado en INDEX.html (TG_MAP per, _map, permiso). Restaurar: quitar esos 5 puntos y borrar AHORCADO.html.
 - 2026-12-10 · AHORCADO también en el panel izquierdo de FUTURE (encima de CCIB): bloque buAhorcadoOv en INDEX.html + botón en future/fx.js (v=17).
+- 2026-12-10 · AHORCADO v2: más separación entre palabras de la frase y letras más pequeñas en móvil.
