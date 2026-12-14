@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) exit;
 function am_g_get() { $g = get_option('am_g', []); if (!is_array($g)) $g = []; return $g + ['albums' => [], 'photos' => []]; }
 function am_g_put($g) { update_option('am_g', $g, false); }
 function am_g_id() { return substr(str_replace(['+', '/', '='], '', base64_encode(random_bytes(9))), 0, 10); }
-function am_g_mod() { return (int) get_option('am_gmod', 1) === 1; }
+function am_g_mod() { return (int) get_option('am_gmod', 0) === 1; }
 
 /* datos para la página: el invitado solo ve las fotos aprobadas, visibles y fuera de la papelera */
 function am_g_front() {

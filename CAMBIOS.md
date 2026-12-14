@@ -586,3 +586,4 @@ Todo el cambio está en un único bloque `<style id="ui-2026-10-11">` + un `<scr
 - Moderación de Alain: Photos à valider (aprobar/rechazar/todo), ocultar, fijar, girar, mover, editar, corbeille con restaurar y borrado definitivo con doble confirmación. Opción en wp-admin para publicar sin validar.
 - «Notre famille» persistente (am_fam) con fotos del álbum o del dispositivo.
 - Dónde va: photos.php (REST am/v1/g*, fam*; opciones am_g, am_fam, am_gmod), assets/photos.js (UI), web v18 desde MARRIAGE.html.
+- 1.1.1: fotos de invitados publicadas al instante (am_gmod=0 por defecto); zona Photos y web más anchas (1440/1640 px); pie de página reducido a una línea (texto + redes), sin columnas vacías ni enlaces duplicados.

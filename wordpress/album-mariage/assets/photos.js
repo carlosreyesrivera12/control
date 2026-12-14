@@ -14,7 +14,7 @@
   /* ───────── styles ───────── */
   const st = document.createElement('style'); st.textContent = `
 #wPhotosV{--fs:19px;font-size:var(--fs)}#wPhotosV.tx-l{--fs:22px}#wPhotosV.tx-xl{--fs:26px}
-#wPhotosV .ph-wrap{display:grid;grid-template-columns:250px 1fr;gap:36px;padding-top:40px;padding-bottom:70px;align-items:start}
+#wPhotosV .ph-wrap{display:grid;grid-template-columns:260px 1fr;gap:44px;max-width:1640px;padding-top:44px;padding-bottom:70px;align-items:start}
 #wPhotosV .ph-side{position:sticky;top:160px;display:flex;flex-direction:column;gap:4px}
 #wPhotosV .ph-side button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:12px;background:none;font:inherit;font-size:var(--fs);color:#444;cursor:pointer;text-align:left}
 #wPhotosV .ph-side button:hover{background:#faf5ec}
@@ -30,11 +30,11 @@
 #wPhotosV .ph-btn.sec,#phMod .ph-btn.sec,#phLb .ph-btn.sec{background:#fff;color:#7a4d00}
 #wPhotosV .ph-btn.lt,#phMod .ph-btn.lt{background:#fff;border-color:#e3e3e3;color:#333}
 #wPhotosV .ph-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
-#wPhotosV .ph-tools input{height:48px;width:210px;border:1.5px solid #e3e3e3;border-radius:999px;padding:0 18px;font:inherit;font-size:17px}
+#wPhotosV .ph-tools input{height:48px;width:min(420px,100%);border:1.5px solid #e3e3e3;border-radius:999px;padding:0 18px;font:inherit;font-size:17px}
 #wPhotosV .ph-tools .sp{flex:1}
 #wPhotosV .ph-tools .ph-btn{min-height:48px;padding:0 18px;font-size:17px}
-#wPhotosV .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-#wPhotosV .ph-c{position:relative;background:#fff;border:1px solid #f0ece3;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.05)}
+#wPhotosV .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+#wPhotosV .ph-c{margin:0;position:relative;background:#fff;border:1px solid #f0ece3;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.05)}
 #wPhotosV .ph-c .im{display:block;width:100%;aspect-ratio:4/3;background:#f3efe8;border:0;padding:0;cursor:zoom-in;overflow:hidden}
 #wPhotosV .ph-c .im img{width:100%;height:100%;object-fit:contain;display:block}
 #wPhotosV .ph-c .mt{padding:10px 12px 12px;font-size:16px;line-height:1.45;color:#555;min-height:48px}
@@ -45,7 +45,7 @@
 #wPhotosV.sel .ph-c .ck{display:block}
 #wPhotosV .ph-c .heart{color:#c0392b;font-weight:700}
 #wPhotosV .ph-c .ap{display:flex;gap:8px;padding:0 12px 12px}#wPhotosV .ph-c .ap button{flex:1;min-height:46px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;border:2px solid #edb059;background:#edb059;color:#fff}#wPhotosV .ph-c .ap button.no{background:#fff;color:#b42318;border-color:#e7b4b0}
-#wPhotosV .ph-al{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+#wPhotosV .ph-al{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
 #wPhotosV .ph-a{position:relative;background:#fff;border:1px solid #f0ece3;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.06);cursor:pointer}
 #wPhotosV .ph-a .cv{aspect-ratio:4/3;background:#f3efe8 center/cover no-repeat}
 #wPhotosV .ph-a .nm{padding:14px 16px}#wPhotosV .ph-a .nm b{display:block;font-family:Caveat,cursive;font-size:32px;line-height:1.05;color:#1a1a1a}#wPhotosV .ph-a .nm span{font-size:16px;color:#777}
@@ -169,7 +169,7 @@
 
   function side() {
     const n = pending(), it = [['all', 'Toutes les photos'], ['albums', 'Albums'], ['favs', 'Mes favoris'], ['people', 'Les personnes'], ['mine', 'Mes envois']];
-    if (ADM) it.push(['pend', 'Photos à valider' + (n ? `<span class="n">${n}</span>` : '')], ['trash', 'Corbeille']);
+    if (ADM && (G.mod || n)) it.push(['pend', 'Photos à valider' + (n ? `<span class="n">${n}</span>` : '')]); if (ADM) it.push(['trash', 'Corbeille']);
     const cur = S.sec.startsWith('al:') ? 'albums' : S.sec;
     $q('#phSide').innerHTML = it.map(([k, t]) => `<button data-s="${k}" class="${cur === k ? 'on' : ''}">${t}</button>`).join('') + `<hr><button data-s="help" class="${cur === 'help' ? 'on' : ''}">Aide</button><hr><div style="font-size:15px;color:#777;padding:0 16px">Taille du texte</div><div class="sz"><button data-tx="" class="${!v.classList.contains('tx-l') && !v.classList.contains('tx-xl') ? 'on' : ''}" style="font-size:17px">A</button><button data-tx="tx-l" class="${v.classList.contains('tx-l') ? 'on' : ''}" style="font-size:21px">A</button><button data-tx="tx-xl" class="${v.classList.contains('tx-xl') ? 'on' : ''}" style="font-size:25px">A</button></div>`;
     $$('#phBot button[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === cur));
@@ -181,7 +181,7 @@
     $q('#phTools').innerHTML = (S.sec === 'all' ? wDD('phal', 'Album', al, S.al, x => { S.al = x; render(); }) : '')
       + (S.sec === 'all' && pp.length > 1 ? wDD('phpp', 'Personne', pp, S.per, x => { S.per = x; render(); }) : '')
       + wDD('phso', 'Trier', [{ v: 'dateA', t: 'Les plus anciennes d\'abord' }, { v: 'dateD', t: 'Les plus récentes d\'abord' }, { v: 'up', t: 'Ajoutées récemment' }, { v: 'fav', t: 'Les plus aimées' }], S.sort, x => { S.sort = x; render(); })
-      + `<input type="search" id="phQs" placeholder="Rechercher…" value="${E(S.q)}" aria-label="Rechercher"><span class="sp"></span><button class="ph-btn lt" data-a="selmode">${S.selMode ? 'Terminer' : 'Sélectionner'}</button><button class="ph-btn lt" data-a="slide">▶ Diaporama</button>`;
+      + `<span style="flex-basis:100%;height:0"></span><input type="search" id="phQs" placeholder="Rechercher…" value="${E(S.q)}" aria-label="Rechercher"><span class="sp"></span><button class="ph-btn lt" data-a="selmode">${S.selMode ? 'Terminer' : 'Sélectionner'}</button><button class="ph-btn lt" data-a="slide">▶ Diaporama</button>`;
     const q = $q('#phQs'); q.oninput = () => { S.q = q.value; body(); };
   }
   let LIST = [];

@@ -14,7 +14,7 @@
 #web.edit [data-pk]{cursor:pointer;outline:3px dashed #edb059;outline-offset:-3px}
 /* ═══ página web: diseño completo propuesto por Meta AI (2026-12-08), 4 vistas ═══ */
 #web{--gold:#edb059;--gold-d:#9a6715;--gold-t:#7a4d00;--red:#e02b20;--ink:#1a1a1a;--cream:#fcfaf7;--cline:#f0ece3;background:#fff;color:#444;font-family:'Open Sans',Arial,Helvetica,sans-serif;font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased}
-#web .w-row{max-width:1180px;margin:0 auto;padding:0 32px;width:100%}
+#web .w-row{max-width:1440px;margin:0 auto;padding:0 32px;width:100%}
 #web .w-narrow{max-width:880px}
 #web a,#web button{font-family:inherit}
 #web a:focus-visible,#web button:focus-visible,#web input:focus-visible,#web textarea:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:6px}
@@ -134,8 +134,10 @@
 #web .w-msgs h3{margin:0 0 10px;font-size:20px}
 #web .w-msgs .m{padding:12px 0;border-top:1px solid #eee;font-size:17px;white-space:pre-wrap}
 /* pie común */
-#web .w-foot{background:#111;color:#d9d9d9;padding:68px 0 60px}
-#web .w-foot .w-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:56px}
+#web .w-foot{background:#111;color:#bbb;padding:22px 0}
+#web .w-foot .w-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#web .w-foot .l2{font-size:16px;letter-spacing:.04em}
+#web .w-foot .w-soc a{width:42px;height:42px;box-shadow:none}#web .w-foot .w-soc svg{width:20px;height:20px}
 #web .w-fh{font-size:19px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16);position:relative}
 #web .w-fh::after{content:"";position:absolute;left:0;bottom:-1px;width:46px;height:3px;background:var(--gold)}
 #web .w-fi{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px;font-size:18px;line-height:1.6}
@@ -175,7 +177,7 @@
 #web .w-arr{transform:translateY(-50%)!important}}
 @media (max-width:1020px){
 #web .w-mas{columns:3;column-gap:18px}
-#web .w-foot .w-row{gap:40px}
+#web .w-foot .w-row{gap:16px}
 #web .w-head .w-row{gap:20px}
 #web .w-nav{gap:22px}
 #web .w-cgrid{grid-template-columns:1fr;gap:36px}}
@@ -209,8 +211,8 @@
 #web .w-form{padding:24px}
 #web .w-form textarea{min-height:180px}
 #web .w-priv,#web .w-msgs{margin-left:20px;margin-right:20px}
-#web .w-foot{padding:52px 0 48px}
-#web .w-foot .w-row{grid-template-columns:1fr;gap:38px}
+#web .w-foot{padding:18px 0 96px}
+#web .w-foot .w-row{justify-content:center;text-align:center}
 #web .wbar{right:12px;bottom:12px;flex-direction:column;align-items:flex-end}
 #web .wbar button{padding:12px 16px}
 #web .wl-p,#web .wl-n{top:auto;bottom:20px;margin:0;width:52px;height:52px}
