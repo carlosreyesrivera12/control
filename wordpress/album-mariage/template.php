@@ -35,5 +35,6 @@ button{margin-top:28px;width:100%;height:60px;border-radius:999px;border:2px sol
 <script src="<?php echo esc_url(AM_URL.'assets/shim.js?v='.AM_VER); ?>"></script>
 <script src="<?php echo esc_url(AM_URL.'assets/web.js?v='.AM_VER); ?>"></script>
 <script src="<?php echo esc_url(AM_URL.'assets/boot.js?v='.AM_VER); ?>"></script>
+<script src="<?php echo esc_url(AM_URL.'assets/photos.js?v='.AM_VER); ?>"></script>
 <?php endif; ?>
 </body></html>

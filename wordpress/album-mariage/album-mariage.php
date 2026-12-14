@@ -2,14 +2,14 @@
 /*
 Plugin Name: Album Mariage
 Description: Album de mariage privé : accueil avec diaporama, galerie, notre histoire, nos amis et contact. Accès des invités par identifiant et mot de passe choisis par l'administrateur.
-Version: 1.0.6
+Version: 1.1.0
 Author: BeUnifyT
 Text Domain: album-mariage
 Requires at least: 6.0
 Requires PHP: 7.4
 */
 if (!defined('ABSPATH')) exit;
-define('AM_VER', '1.0.6');
+define('AM_VER', '1.1.0');
 define('AM_DIR', plugin_dir_path(__FILE__));
 define('AM_URL', plugin_dir_url(__FILE__));
 
@@ -22,6 +22,7 @@ register_activation_hook(__FILE__, function () {
     }
 });
 
+require_once __DIR__ . '/photos.php';
 function am_page_id() { return (int) get_option('am_page'); }
 function am_token() {
     $l = get_option('am_login');
@@ -84,7 +85,7 @@ function am_front_data() {
         if (!$full) continue;
         $ph[] = ['id' => $p['id'], 'full' => $full, 'th' => wp_get_attachment_image_url($p['att'], 'medium_large') ?: $full, 'cap' => $p['cap'] ?? '', 'wcat' => $p['wcat'] ?? ''];
     }
-    return ['photos' => $ph, 'cfg' => get_option('am_cfg', ['t' => 'Mariage', 's' => '', 'd' => '', 'web' => new stdClass()]), 'rest' => esc_url_raw(rest_url('am/v1/')), 'nonce' => wp_create_nonce('wp_rest'), 'admin' => current_user_can('manage_options')];
+    return ['photos' => $ph, 'cfg' => get_option('am_cfg', ['t' => 'Mariage', 's' => '', 'd' => '', 'web' => new stdClass()]), 'rest' => esc_url_raw(rest_url('am/v1/')), 'nonce' => wp_create_nonce('wp_rest'), 'admin' => current_user_can('manage_options'), 'g' => am_g_front()];
 }
 
 /* ── REST: textos/decoración (admin), fotos (admin), mensajes (invitados con acceso) ── */
@@ -216,6 +217,7 @@ function am_admin() {
             update_option('am_photos', $out, false); $msg = 'Ordre et légendes enregistrés (' . count($out) . ' photos).';
         } elseif ($act === 'page') { $np = (int) ($_POST['am_page'] ?? 0); if ($np && get_post($np)) { update_option('am_page', $np); update_option('am_home', 0, false); $msg = 'L\'album s\'affiche maintenant sur ' . get_permalink($np) . ' (le contenu d\'origine de cette page n\'est pas supprimé).'; }
         } elseif ($act === 'home') { update_option('am_home', !empty($_POST['am_home']) ? 1 : 0, false); $msg = get_option('am_home') ? 'L\'album s\'affiche maintenant à l\'adresse principale du site.' : 'L\'album n\'est plus sur l\'adresse principale.';
+        } elseif ($act === 'gmod') { update_option('am_gmod', !empty($_POST['am_gmod']) ? 1 : 0, false); $msg = get_option('am_gmod') ? 'Les photos des invités attendront votre validation.' : 'Les photos des invités sont publiées tout de suite.';
         } elseif ($act === 'delmsgs') { update_option('am_msgs', [], false); $msg = 'Messages supprimés.'; }
     }
     $login = get_option('am_login'); $url = am_url(); $ph = am_photos(); $msgs = get_option('am_msgs', []);
@@ -237,6 +239,12 @@ function am_admin() {
       <tr><th>Mot de passe des invités</th><td><input class="regular-text" name="am_pass" type="text" autocomplete="new-password" placeholder="<?php echo $login ? 'Laisser vide pour garder l\'actuel' : 'Choisissez un mot de passe'; ?>"><p class="description">Le même identifiant et mot de passe pour toute la famille. Vous pouvez le changer quand vous voulez.</p></td></tr>
       <tr><th>Recevoir les messages par e-mail</th><td><input class="regular-text" name="am_notify" type="text" value="<?php echo esc_attr(get_option('am_notify', '')); ?>" placeholder="adresse1@gmail.com, adresse2@gmail.com"><p class="description">Une ou plusieurs adresses, séparées par une virgule.</p></td></tr></table>
       <?php submit_button('Enregistrer l\'accès'); ?></form></div>
+
+    <?php $gg = am_g_get(); $gp = count(array_filter($gg['photos'], fn($x) => empty($x['ok']) && empty($x['del']))); $gt = count(array_filter($gg['photos'], fn($x) => empty($x['del']))); ?>
+    <div class="card"><h2>Photos des invités (onglet « Photos »)</h2>
+      <p class="big"><?php echo (int) $gt; ?> photo(s) envoyée(s) par la famille, dont <b><?php echo (int) $gp; ?> à valider</b>, dans <?php echo count($gg['albums']); ?> album(s).</p>
+      <form method="post" style="margin:0 0 12px"><?php wp_nonce_field('am_admin'); ?><input type="hidden" name="am_act" value="gmod"><label class="big"><input type="checkbox" name="am_gmod" value="1" <?php checked(am_g_mod()); ?> onchange="this.form.submit()"> Vérifier les photos des invités avant de les montrer à tout le monde</label></form>
+      <a class="button button-primary button-hero" href="<?php echo esc_url($url . '#photos'); ?>" target="_blank">Ouvrir l'onglet Photos (valider, albums, corbeille)</a></div>
 
     <div class="card"><h2>2. Photos : ordre, légendes et chapitres</h2>
       <p class="big">Faites glisser les photos pour changer l'ordre. Le texte sous chaque photo est la légende.</p>

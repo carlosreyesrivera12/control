@@ -580,3 +580,9 @@ Todo el cambio está en un único bloque `<style id="ui-2026-10-11">` + un `<scr
 - Menú principal: «La galerie» → «Mariage»; «Notre histoire» y «Nos amis» agrupados en «Nous ▾» (6 elementos, una sola línea).
 - Menos ruido: sin cascada de animación en la galería, entradas de sección solo con fundido, sin anillo de foco al hacer clic, contador «67 photos» fuera, panel Décorer más limpio.
 - Aperçu: wordpress/apercu.js (carga la nueva versión sobre albode.fr/mariage sin guardar nada) + apercu-photos.js (pestañas Photos y Notre famille).
+
+## 2026-12-14 · Album Mariage 1.1.0 (albode.fr)
+- Pestaña «Photos» real (spec Meta AI adaptada): subida múltiple/cámara con reducción a 2000 px y fecha EXIF, álbumes (crear/renombrar/portada/orden/borrar), filtros Álbum/Personne/Trier con menús propios, búsqueda, favoritos, «J'aime», petits mots, visor con zoom/diaporama/descargar/imprimir/copiar enlace, ZIP de álbum o selección, Mes envois, Les personnes, Aide, tamaño de texto, barra inferior en móvil.
+- Moderación de Alain: Photos à valider (aprobar/rechazar/todo), ocultar, fijar, girar, mover, editar, corbeille con restaurar y borrado definitivo con doble confirmación. Opción en wp-admin para publicar sin validar.
+- «Notre famille» persistente (am_fam) con fotos del álbum o del dispositivo.
+- Dónde va: photos.php (REST am/v1/g*, fam*; opciones am_g, am_fam, am_gmod), assets/photos.js (UI), web v18 desde MARRIAGE.html.

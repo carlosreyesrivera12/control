@@ -12,3 +12,4 @@
 - Fotos de la historia/favoritos/contacto: en modo edición, tocar una foto la cambia por la siguiente.
 - Web Marriage: fuente única en MARRIAGE.html; el plugin WP se regenera con tools/build-wp.py (no editar wordpress/album-mariage/assets/web.* a mano).
 - 2026-12-10: Juego Ahorcado (AHORCADO.html) con botón encima de CCIB, mismo acceso que Marriage; sin datos en Firebase.
+- 2026-12-14 Fotos de invitados se guardan en opción am_g (WP) y en la mediateca como mariage-invite-*.jpg; árbol en am_fam.
