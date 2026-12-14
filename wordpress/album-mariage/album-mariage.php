@@ -2,14 +2,14 @@
 /*
 Plugin Name: Album Mariage
 Description: Album de mariage privé : accueil avec diaporama, galerie, notre histoire, nos amis et contact. Accès des invités par identifiant et mot de passe choisis par l'administrateur.
-Version: 1.1.1
+Version: 1.1.2
 Author: BeUnifyT
 Text Domain: album-mariage
 Requires at least: 6.0
 Requires PHP: 7.4
 */
 if (!defined('ABSPATH')) exit;
-define('AM_VER', '1.1.1');
+define('AM_VER', '1.1.2');
 define('AM_DIR', plugin_dir_path(__FILE__));
 define('AM_URL', plugin_dir_url(__FILE__));
 

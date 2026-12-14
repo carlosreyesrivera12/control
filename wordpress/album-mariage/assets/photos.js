@@ -220,7 +220,7 @@
 
   /* ───────── actions ───────── */
   async function act(a, ids, extra) {
-    try { const r = await api('g/photo', Object.assign({ act: a, ids }, extra || {})); G.albums = r.albums; G.photos = r.photos; S.sel.clear();
+    try { const r = await api('g/photo', Object.assign({ act: a, ids }, extra || {})); G.albums = r.albums; G.photos = r.photos; S.sel.clear(); LL = LL.map(x => G.photos.find(y => y.id === x.id)).filter(y => y && (a !== 'trash' || !y.del)); LI = Math.min(LI, Math.max(0, LL.length - 1));
       toast({ approve: 'Photos approuvées', trash: 'Photo mise à la corbeille', restore: 'Photo restaurée', purge: 'Photo supprimée définitivement', move: 'Photo déplacée', edit: 'Enregistré', hide: 'Photo masquée', unhide: 'Photo visible', pin: 'Photo épinglée en haut', unpin: 'Photo détachée', rot: 'Photo tournée' }[a] || 'Enregistré'); render(); if ($q('#phLb').classList.contains('on')) lbShow(); }
     catch (e) { toast("Cela n'a pas fonctionné. Réessayez."); }
   }

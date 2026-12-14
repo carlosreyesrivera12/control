@@ -135,7 +135,7 @@
 #web .w-msgs .m{padding:12px 0;border-top:1px solid #eee;font-size:17px;white-space:pre-wrap}
 /* pie común */
 #web .w-foot{background:#111;color:#bbb;padding:22px 0}
-#web .w-foot .w-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#web .w-foot .w-row{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
 #web .w-foot .l2{font-size:16px;letter-spacing:.04em}
 #web .w-foot .w-soc a{width:42px;height:42px;box-shadow:none}#web .w-foot .w-soc svg{width:20px;height:20px}
 #web .w-fh{font-size:19px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16);position:relative}
