@@ -1,11 +1,11 @@
 /* ═══ página web: diseño completo de Meta AI (2026-12-08) · 4 vistas en francés ═══ */
-const WDEF={wt:'Mariage',n1:'Accueil',n2:'La galerie',n3:'Notre histoire',n4:'Contact',n5:'Nos amis',amt:'Nos amis',ams:'Ceux qui nous accompagnent depuis des années, et à peu près quand nous les avons connus.',amq:"Les amis sont la famille que l'on choisit.",
+const WDEF={wt:'Mariage',n6:'Nous',n1:'Accueil',n2:'Mariage',n3:'Notre histoire',n4:'Contact',n5:'Nos amis',amt:'Nos amis',ams:'Ceux qui nous accompagnent depuis des années, et à peu près quand nous les avons connus.',amq:"Les amis sont la famille que l'on choisit.",
   kicker:'Notre grand jour',htitle:'Bienvenue dans notre album de mariage',hsub:'Revivez avec nous les plus beaux moments de notre journée.',
   intro:"Nous sommes Alain et Evelyne, et nous sommes très heureux de vous accueillir ici, à Rennes, pour revivre avec vous notre grand jour.\n\nVous y retrouverez les plus beaux moments de cette journée qui nous est si chère : la cérémonie, la fête, la famille et les amis, tous ces instants de joie, de tendresse et de rires.\n\nMerci d'avoir fait partie de cette histoire, de près ou de loin. Ce sont vos sourires qui l'ont rendue si belle, et nous espérons que ces photos vous rappelleront de doux souvenirs.",
   btn:'Voir toutes les photos',btn2:'Découvrir notre histoire',st1:'photos à découvrir',s2n:'1',st2:'journée à Rennes',s3n:'♥',st3:'Une vie à deux',
   favt:'Nos moments préférés',favs:'Six instants que nous aimons tout particulièrement.',q1:"Merci d'avoir fait partie de cette histoire.",q1b:'Alain & Evelyne',
   ctat:'Envie de tout revoir ?',ctas:'La galerie complète vous attend.',ctab:'Ouvrir la galerie',
-  galt:'La galerie',gals:'Tous nos moments à revoir, sans se presser.',f0:'Toutes',c1:'La cérémonie',c2:'La fête',c3:'La famille et les amis',c4:'Les détails',empty:'Ajoutez des photos pour les voir ici',gcta1:"Retour à l'accueil",gcta2:'Découvrir notre histoire',
+  galt:'Mariage',gals:'Tous nos moments à revoir, sans se presser.',f0:'Toutes',c1:'La cérémonie',c2:'La fête',c3:'La famille et les amis',c4:'Les détails',empty:'Ajoutez des photos pour les voir ici',gcta1:"Retour à l'accueil",gcta2:'Découvrir notre histoire',
   hist:'Notre histoire',hsub2:'Une vie à deux, racontée en quelques moments.',hintro:"Nous nous sommes rencontrés il y a bien longtemps, et depuis, nous ne nous sommes plus vraiment quittés. Voici quelques moments qui ont compté, jusqu'à ce grand jour à Rennes.",hcap:'Alain et Evelyne',
   hk1:'Le début',ht1:'La rencontre',hx1:"Tout a commencé par une rencontre, simple et belle. Nous ne savions pas encore que ce jour-là allait changer toute notre vie.",
   hk2:'Les premiers temps',ht2:'Les premiers temps',hx2:"Les premiers rendez-vous, les longues conversations, les rires. Peu à peu, nous avons appris à nous connaître, et à nous aimer.",
@@ -17,7 +17,7 @@ const WDEF={wt:'Mariage',n1:'Accueil',n2:'La galerie',n3:'Notre histoire',n4:'Co
   ct:'Contact',cts:'Écrivez-nous un petit mot',cti:"Un souvenir à partager, une photo à nous envoyer, ou simplement envie de nous dire bonjour ? Écrivez-nous, nous lirons votre message avec joie.",
   fl1:'Votre prénom',fh1:'Par exemple : Marie',fl2:'Votre adresse e-mail',fh2:'Facultatif. Si vous souhaitez une réponse.',fl3:'Votre message',fbtn:'Envoyer le message',fok:'Merci beaucoup ! Votre message a bien été envoyé. Nous vous répondrons très vite.',
   cct:'Nous joindre autrement',cl1:'Par e-mail',cl2:'Par téléphone',cl3:'À Rennes',ccap:'Alain et Evelyne, à Rennes',cpriv:'Vos messages restent privés. Ils ne sont visibles que par Alain et Evelyne.',cret:"Revenir à l'accueil",
-  f1:'Contact',f2:'Le mariage',f3:'Partager…',t2:'Mariage',mail:'',tel:'',d2:'Rennes, Bretagne',l1:'Accueil',l2:'Galerie',l3:'Contact'};
+  f1:'Contact',f2:'Le mariage',f3:'Partager…',t2:'Mariage',mail:'',tel:'',d2:'Rennes, Bretagne',l1:'Accueil',l2:'Mariage',l3:'Contact'};
 const WOLD={n1:'Inicio',n2:'La galería',n3:'Nuestra historia',n4:'Contacto',btn:'Ver todas las fotos',galt:'La galería',f1:'Contacto',f2:'La boda',f3:'Compartir…',l1:'Inicio',l2:'La galería',l3:'Contacto'};
 const WCATS=['cer','fete','fam','det'],WSTG=[2,2,1,2,1,2],FXS=['fade','slide','rise','flip','fold','zoom','cube'];
 const FXL=[['rand','Aléatoire'],['fade','Fondu'],['slide','Glissement'],['rise','Montée douce'],['flip','Rotation 3D'],['fold','Page qui tombe'],['zoom','Zoom doux'],['cube','Cube 3D']];
@@ -32,6 +32,20 @@ let WI=0,STO=null,WPLAY=true,CL=[],WEDIT=false,WV='home',WF='all',WL=[],WLI=0,WL
 let PREF={};try{PREF=JSON.parse(localStorage.getItem('am_prefs')||'{}')}catch(e){}
 function wOpt(k){const o=(COVER.web||{}).opt||{};if(k!=='frame'&&PREF[k])return PREF[k];return o[k]||ODEF[k]}
 function setPref(k,v){PREF[k]=v;try{localStorage.setItem('am_prefs',JSON.stringify(PREF))}catch(e){}if(k==='disp')renderGal();renderCtl();stArm()}
+/* menús desplegables propios (sin <select> nativo): misma forma en toda la web */
+const WDD={};let WDDo=null;
+function wDD(id,label,items,cur,cb,cls){WDD[id]={items,cur,cb};const it=items.find(i=>!i.h&&i.v===cur);return `<button type="button" class="w-dd ${cls||''}" aria-haspopup="listbox" onclick="event.stopPropagation();wDDopen(this,'${id}')">${label?`<span class="l">${esc(label)}</span>`:''}${it?`<span class="v">${esc(it.t)}</span>`:''}<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>`}
+function wDDopen(btn,id){const same=WDDo&&WDDo.btn===btn;wDDclose();if(same)return;const d=WDD[id];if(!d)return;const m=document.createElement('div');m.className='w-ddm';m.setAttribute('role','listbox');
+  const cur=[].concat(d.cur);m.innerHTML=d.items.map((it,i)=>it.h?`<div class="h">${esc(it.h)}</div>`:`<button type="button" role="option" class="${cur.includes(it.v)?'on':''}" data-i="${i}">${esc(it.t)}<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button>`).join('');
+  document.body.appendChild(m);const r=btn.getBoundingClientRect(),w=Math.max(m.offsetWidth,r.width),h=m.offsetHeight;m.style.minWidth=r.width+'px';
+  m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';m.style.top=(r.bottom+6+h>innerHeight&&r.top-6-h>0?r.top-6-h:r.bottom+6)+'px';
+  m.onclick=e=>{e.stopPropagation();const b=e.target.closest('button[data-i]');if(!b)return;const it=d.items[+b.dataset.i];wDDclose();d.cb(it.v)};
+  WDDo={m,btn};btn.classList.add('open');const f=m.querySelector('button.on')||m.querySelector('button');if(f)f.focus({preventScroll:true})}
+function wDDclose(){if(WDDo){WDDo.m.remove();WDDo.btn.classList.remove('open');WDDo=null}}
+document.addEventListener('click',()=>wDDclose());document.addEventListener('keydown',e=>{if(e.key==='Escape'&&WDDo){wDDclose();e.stopImmediatePropagation()}},true);addEventListener('resize',()=>wDDclose());
+window.WNAVX=window.WNAVX||[];
+function wNousItems(){return [{v:'hist',t:wv('n3')},{v:'amis',t:wv('n5')}].concat(WNAVX)}
+function wNous(el){if(WEDIT&&el.querySelector('[contenteditable]')&&document.activeElement&&el.contains(document.activeElement))return;WDD.nous={items:wNousItems(),cur:WV,cb:v=>webView(v)};wDDopen(el,'nous')}
 function wv(k){const W=COVER.web||{};if(k==='s')return COVER.s||'';if(k==='d')return COVER.d||'';
   if(W[k]!=null&&String(W[k]).toLowerCase()!==String(WOLD[k]||'').toLowerCase()&&!(k==='intro'&&/^Bienvenidos/.test(W[k])))return W[k];
   if(k==='legal2')return ['Album de mariage',COVER.s,COVER.d].filter(Boolean).join(' — ');return WDEF[k]||''}
@@ -67,10 +81,10 @@ function renderStage(){CL=lbList().map(m=>m.id);const st=$('wCar');
   stFill(WI);stFill(WI+1);renderCtl();stArm()}
 function stFill(i){const n=CL.length;if(!n)return;i=((i%n)+n)%n;const s=$('wCar').querySelector(`.slide[data-i="${i}"]`);if(!s||s.dataset.f)return;s.dataset.f=1;s.innerHTML='<img class="bg" alt=""><img class="fg" alt="">';getImg(CL[i]).then(d=>{if(d)s.querySelectorAll('img').forEach(im=>im.src=d)})}
 function renderCtl(){if(!CL.length)return;const sp=wOpt('spd'),fx=wOpt('fx');
+  const SET=[{h:'Vitesse'},{v:'spd:lent',t:'Lente'},{v:'spd:normal',t:'Normale'},{v:'spd:rapide',t:'Rapide'},{h:'Effet'}].concat(FXL.map(([k,t])=>({v:'fx:'+k,t})));
   $('wCtl').innerHTML=`<div class="grp"><button onclick="webCar(-1)" title="Photo précédente" aria-label="Photo précédente">‹</button><button class="${WPLAY?'':'on'}" onclick="stTog()">${WPLAY?'❚❚ Pause':'▶ Lecture'}</button><button onclick="webCar(1)" title="Photo suivante" aria-label="Photo suivante">›</button><span class="cnt" id="wCnt">${WI+1} / ${CL.length}</span></div>`+
-  `<div class="grp"><span class="lbl">Vitesse</span>${[['lent','Lente'],['normal','Normale'],['rapide','Rapide']].map(([k,t])=>`<button class="${sp===k?'on':''}" onclick="setPref('spd','${k}')">${t}</button>`).join('')}</div>`+
-  `<div class="grp"><span class="lbl">Effet</span><select onchange="setPref('fx',this.value)" aria-label="Effet">${FXL.map(([k,t])=>`<option value="${k}"${k===fx?' selected':''}>${t}</option>`).join('')}</select></div>`+
-  `<div class="grp"><button onclick="stFull()">⛶ Plein écran</button></div>`}
+  wDD('ctlset','Réglages',SET,['spd:'+sp,'fx:'+fx],v=>{const [k,x]=v.split(':');setPref(k,x)})+
+  `<button class="ico" onclick="stFull()" title="Plein écran" aria-label="Plein écran">⛶</button>`}
 function webCar(d,abs){stageGo(d,abs,true)}
 function stageGo(d,abs,manual){const n=CL.length;if(n<2)return;if(manual&&WPLAY){WPLAY=false;renderCtl()}const old=WI;WI=abs!=null?abs:(WI+d+n)%n;if(WI===old){stArm();return}
   const sl=$('wCar').querySelectorAll('.slide'),a=sl[old],b=sl[WI];let fx=wOpt('fx');if(fx==='rand')fx=FXS[Math.floor(Math.random()*FXS.length)];const dir=abs!=null?(WI>old?1:-1):(d>=0?1:-1);
@@ -85,16 +99,16 @@ function stTog(){WPLAY=!WPLAY;renderCtl();stArm()}
 function stageOpen(i){if(WEDIT)return;WPLAY=false;renderCtl();stArm();wlOpen(i,0,CL)}
 function stFull(){const s=$('wCar');try{(s.requestFullscreen||s.webkitRequestFullscreen).call(s)}catch(e){}}
 function renderGal(){const L=lbList(),n=L.length,by={cer:[],fete:[],fam:[],det:[]},grid=wOpt('disp')!=='mosaique';L.forEach((m,i)=>by[wCatOf(m,i,n)].push(m));
-  $('wFilt').innerHTML=[['all',wv('f0')]].concat(WCATS.map((c,i)=>[c,wv('c'+(i+1))])).map(([c,t])=>`<button class="${WF===c?'on':''}" onclick="webFilt('${c}')">${esc(t)}</button>`).join('');
-  $('wGDisp').innerHTML=`<span class="lbl">Affichage</span><button class="${grid?'on':''}" onclick="setPref('disp','grille')">▦ Grille</button><button class="${grid?'':'on'}" onclick="setPref('disp','mosaique')">▤ Mosaïque</button>`;
-  const opts=id=>WCATS.map((c,i)=>`<option value="${c}"${c===id?' selected':''}>${esc(wv('c'+(i+1)))}</option>`).join('');
-  const fig=(m,k)=>`<figure class="w-card w-tilt" data-tilt="6" style="animation-delay:${Math.min(k,12)*30}ms" onclick="wlOpenId('${m.id}')">${grid?fr(m.id,'','',1):`<img data-w="${m.id}" alt="" style="width:100%;height:auto;display:block">`}<figcaption>${esc(m.cap||'')}</figcaption><select class="w-cat" onclick="event.stopPropagation()" onchange="webCat('${m.id}',this.value)">${opts(wCatOf(m,L.indexOf(m),n))}</select></figure>`;
+  $('wFilt').innerHTML=[['all',wv('f0')]].concat(WCATS.map((c,i)=>[c,wv('c'+(i+1))])).map(([c,t])=>`<button class="${WF===c?'on':''}" onclick="webFilt('${c}')">${esc(t)}</button>`).join('')+wDD('gdisp','Affichage',[{v:'grille',t:'Grille'},{v:'mosaique',t:'Mosaïque'}],grid?'grille':'mosaique',v=>setPref('disp',v));
+  $('wGDisp').innerHTML='';
+  const CI=WCATS.map((c,i)=>({v:c,t:wv('c'+(i+1))}));
+  const fig=(m,k)=>`<figure class="w-card w-tilt" data-tilt="6" onclick="wlOpenId('${m.id}')">${grid?fr(m.id,'','',1):`<img data-w="${m.id}" alt="" style="width:100%;height:auto;display:block">`}<figcaption>${esc(m.cap||'')}</figcaption>${WEDIT?wDD('cat_'+m.id,'Chapitre',CI,wCatOf(m,L.indexOf(m),n),v=>webCat(m.id,v),'w-cat'):''}</figure>`;
   $('wChap').innerHTML=WCATS.filter(c=>WF==='all'||WF===c).map(c=>{const a=by[c],i=WCATS.indexOf(c);return `<div class="w-chap"><h3>${esc(wv('c'+(i+1)))} <small>— ${a.length} ${a.length===1?'photo':'photos'}</small></h3>`+(a.length?`<div class="${grid?'w-gg':'w-mas'}">${a.map(fig).join('')}</div>`:`<div class="w-empty">${esc(wv('empty'))}</div>`)+'</div>'}).join('');
   WL=WCATS.filter(c=>WF==='all'||WF===c).flatMap(c=>by[c].map(m=>m.id));
   $('wChap').querySelectorAll('img[data-w]').forEach(im=>getTh(im.dataset.w).then(d=>{if(d)im.src=d}));frLoad($('wChap'))}
 function webFilt(c){WF=c;renderGal()}
 function webCat(id,c){const m=META[id];if(!m)return;snap();m.wcat=c;saveMeta(m);renderGal()}
-function webView(v){WV=v;const W=$('web');W.querySelectorAll('.w-view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));W.querySelectorAll('.w-nav a[data-v]').forEach(a=>a.classList.toggle('act',a.dataset.v===v));
+function webView(v){WV=v;const W=$('web');W.querySelectorAll('.w-view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));W.querySelectorAll('.w-nav a[data-v]').forEach(a=>a.classList.toggle('act',a.dataset.v===v));W.querySelectorAll('.w-navdd').forEach(a=>a.classList.toggle('act',wNousItems().some(i=>i.v===v)));wDDclose();
   W.scrollTop=0;stkSel(null);const h=W.querySelector('.w-view.on .w-h1');if(h&&!WEDIT)try{h.focus({preventScroll:true})}catch(e){}web3D();stArm()}
 /* nos amis */
 function renderAmis(){const L=lbList(),n=L.length,A=amis();
@@ -120,8 +134,8 @@ function stkSize(d){if(!STK)return;const v=STK.dataset.v,i=+STK.dataset.i;stkSav
 function stkDel(){if(!STK)return;const v=STK.dataset.v,i=+STK.dataset.i;stkSave(S=>S[v].splice(i,1));stkRender()}
 /* panel de decoración (solo en modo edición) */
 function renderDeco(){const d=$('wDeco');if(!d)return;if(!WEDIT){d.innerHTML='';return}const o=(COVER.web||{}).opt||{},g=k=>o[k]||ODEF[k];
-  const sel=(k,L)=>`<select onchange="setOpt('${k}',this.value)">${L.map(([a,t])=>`<option value="${a}"${a===g(k)?' selected':''}>${t}</option>`).join('')}</select>`;
-  d.innerHTML=`<h4 onclick="$('wDeco').classList.toggle('min')" style="cursor:pointer">🎨 Décorer la page <small style="font-weight:400;color:#888">(toucher pour plier)</small></h4><label>Cadre des photos</label>${sel('frame',FRL)}<label>Diaporama : vitesse</label>${sel('spd',[['lent','Lente'],['normal','Normale'],['rapide','Rapide']])}<label>Diaporama : effet</label>${sel('fx',FXL)}<label>Galerie</label>${sel('disp',[['grille','Grille'],['mosaique','Mosaïque']])}
+  const sel=(k,L)=>wDD('deco_'+k,'',L.map(([a,t])=>({v:a,t})),g(k),v=>setOpt(k,v));
+  d.innerHTML=`<h4>Décorer la page<button onclick="$('wDeco').classList.toggle('min')" title="Plier / déplier" aria-label="Plier ou déplier">▾</button></h4><label>Cadre des photos</label>${sel('frame',FRL)}<label>Diaporama : vitesse</label>${sel('spd',[['lent','Lente'],['normal','Normale'],['rapide','Rapide']])}<label>Diaporama : effet</label>${sel('fx',FXL)}<label>Galerie</label>${sel('disp',[['grille','Grille'],['mosaique','Mosaïque']])}
   <label>Stickers (touchez pour ajouter)</label><div class="stks">${STKS.map(s=>`<button onclick="stkAdd('${s}')">${s}</button>`).join('')}</div>
   <div class="row"><button onclick="xbAdd()">+ Ajouter un texte ici</button></div>${typeof exportWP==='function'?'<div class="row"><button onclick="exportWP(this)">⬇ Exporter pour WordPress</button></div>':''}
   <div class="dhint">• Touchez une photo pour la remplacer par la suivante.<br>• Videz un texte pour le cacher.<br>• Faites glisser un sticker pour le placer ; − + × pour la taille ou le supprimer.</div>`}

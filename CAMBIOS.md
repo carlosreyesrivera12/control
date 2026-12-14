@@ -574,3 +574,9 @@ Todo el cambio está en un único bloque `<style id="ui-2026-10-11">` + un `<scr
 - 2026-12-10 · AHORCADO: nuevo AHORCADO.html + botón/div tab-ahorcado en INDEX.html (TG_MAP per, _map, permiso). Restaurar: quitar esos 5 puntos y borrar AHORCADO.html.
 - 2026-12-10 · AHORCADO también en el panel izquierdo de FUTURE (encima de CCIB): bloque buAhorcadoOv en INDEX.html + botón en future/fx.js (v=17).
 - 2026-12-10 · AHORCADO v2: más separación entre palabras de la frase y letras más pequeñas en móvil.
+
+## 2026-12-14 — Marriage v18 (web) — SIN SUBIR a albode.fr, solo aperçu
+- Menús desplegables propios en toda la web (sin <select> nativo): Réglages del diaporama (Vitesse/Effet), Affichage de la galería, capítulos en edición, panel Décorer. Mismo diseño: botón píldora + lista con ✓.
+- Menú principal: «La galerie» → «Mariage»; «Notre histoire» y «Nos amis» agrupados en «Nous ▾» (6 elementos, una sola línea).
+- Menos ruido: sin cascada de animación en la galería, entradas de sección solo con fundido, sin anillo de foco al hacer clic, contador «67 photos» fuera, panel Décorer más limpio.
+- Aperçu: wordpress/apercu.js (carga la nueva versión sobre albode.fr/mariage sin guardar nada) + apercu-photos.js (pestañas Photos y Notre famille).

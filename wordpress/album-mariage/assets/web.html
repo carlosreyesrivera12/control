@@ -2,7 +2,7 @@
   <div class="wbar"><button id="wEdit" onclick="webEdit()">Modifier les textes</button><button id="wBack" onclick="closeWeb()">← Retour à l'album</button></div>
   <header class="w-head" id="wHead"><div class="w-row">
     <div class="w-logo" onclick="webView('home')"><div class="l1" data-wk="t" data-ph="TITRE"></div><div class="l2" data-wk="s" data-ph="prénoms"></div><div class="l3" data-wk="d" data-ph="LIEU · DATE"></div></div>
-    <nav class="w-nav"><a data-v="home" onclick="webView('home')" data-wk="n1"></a><a data-v="gal" onclick="webView('gal')" data-wk="n2"></a><a data-v="hist" onclick="webView('hist')" data-wk="n3"></a><a data-v="amis" onclick="webView('amis')" data-wk="n5"></a><a data-v="contact" onclick="webView('contact')" data-wk="n4"></a><a class="w-play" onclick="wlOpen(0,1)" title="Diaporama" aria-label="Diaporama"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></a></nav>
+    <nav class="w-nav"><a data-v="home" onclick="webView('home')" data-wk="n1"></a><a data-v="gal" onclick="webView('gal')" data-wk="n2"></a><a class="w-navdd" onclick="event.stopPropagation();wNous(this)" aria-haspopup="true"><span data-wk="n6"></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a><a data-v="contact" onclick="webView('contact')" data-wk="n4"></a><a class="w-play" onclick="wlOpen(0,1)" title="Diaporama" aria-label="Diaporama"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></a></nav>
   </div></header>
 
   <main id="wMain">
